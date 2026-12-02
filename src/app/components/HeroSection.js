@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { Flame, Trophy } from "lucide-react";
-import heroImage from "../hero-20-years.jpg";
+import heroImage from "../hero-20-years-v2.jpg";
 
 export default function HeroSection() {
   // Interactive 3D tilt springs for desktop poster showcase

@@ -1,6 +1,8 @@
 import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
 import CoachChatbot from "./components/CoachChatbot";
+import LeadCapturePopup from "./components/LeadCapturePopup";
+import MerchLaunchWidget from "./components/MerchLaunchWidget";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -43,6 +45,8 @@ export default function RootLayout({ children }) {
         <div className="site-root-shell">
           {children}
         </div>
+        <LeadCapturePopup />
+        <MerchLaunchWidget />
         <CoachChatbot />
       </body>
     </html>

@@ -1,6 +1,7 @@
 "use client";
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import logoDarkBg from '../logo-dark-bg.png';
 
 export default function Footer() {
@@ -22,11 +23,12 @@ export default function Footer() {
           
           <div className="footer-links-grid">
             <div className="footer-col" data-aos="fade-up" data-aos-delay="100">
-              <h4>TRAINING</h4>
+              <h4>BLUEPRINT &amp; TOOLS</h4>
               <ul>
-                <li><a href="#">Strength</a></li>
-                <li><a href="#">Conditioning</a></li>
-                <li><a href="#">Hypertrophy</a></li>
+                <li><Link href="/blueprint">12-Week Blueprint (£299)</Link></li>
+                <li><Link href="/protein-calculator-women-over-40">Over-40 Protein Calculator</Link></li>
+                <li><Link href="/training-split-quiz">60s Training Split Quiz</Link></li>
+                <li><Link href="/meal-plans">Meal Plans</Link></li>
               </ul>
             </div>
             

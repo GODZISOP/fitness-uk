@@ -7,7 +7,7 @@ import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import logoImage from "../logo.png";
 import logoDarkBg from "../logo-dark-bg.png";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Snowflake, ShoppingBag } from "lucide-react";
 
 export default function Navbar({ isScrolled, theme = "default" }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -42,7 +42,18 @@ export default function Navbar({ isScrolled, theme = "default" }) {
         { name: "Coach's 20 Year Journey", href: "/transformations/20-year-journey" }
       ]
     },
-    { name: "Programs", href: "/#programs", isRoute: false, hash: "#programs" },
+    {
+      name: "Programs",
+      href: "/blueprint",
+      isRoute: true,
+      hash: null,
+      dropdown: [
+        { name: "12-Week Blueprint (Over 40)", href: "/blueprint" },
+        { name: "13-Week Transformation", href: "/#programs" },
+        { name: "Protein Calculator (Over 40)", href: "/protein-calculator-women-over-40" },
+        { name: "60s Training Split Quiz", href: "/training-split-quiz" },
+      ],
+    },
     { name: "Contact Us", href: "/#contact", isRoute: false, hash: "#contact" },
   ];
 
@@ -158,16 +169,100 @@ export default function Navbar({ isScrolled, theme = "default" }) {
             height: 44px;
           }
         }
+        /* Keep all desktop nav links & CTA on one clean single line */
+        .navbar .nav-link,
+        .navbar .nav-cta {
+          white-space: nowrap !important;
+        }
+        @media (min-width: 1024px) {
+          .navbar .nav-links {
+            gap: clamp(0.9rem, 1.35vw, 1.65rem) !important;
+          }
+          .navbar .nav-link {
+            font-size: 0.92rem !important;
+          }
+          .navbar .nav-cta {
+            padding: 0.65rem 1.25rem !important;
+            font-size: 0.9rem !important;
+            flex-shrink: 0;
+          }
+        }
+        /* Clean, classy Christmas top ribbon (no background tint or height shift) */
+        .navbar-christmas {
+          position: relative;
+        }
+        .navbar-christmas::before {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          height: 3px;
+          background: linear-gradient(90deg, #c81e1e 0%, #ffc928 33%, #15803d 66%, #c81e1e 100%);
+          z-index: 2;
+          pointer-events: none;
+        }
+        .nav-brand-wrap {
+          position: relative;
+          display: inline-flex;
+          align-items: center;
+          flex-shrink: 0;
+        }
+        .nav-xmas-dot {
+          position: absolute;
+          top: 2px;
+          right: -6px;
+          width: 18px;
+          height: 18px;
+          border-radius: 999px;
+          background: #c81e1e;
+          color: #ffffff;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          box-shadow: 0 2px 6px rgba(200, 30, 30, 0.35);
+          pointer-events: none;
+        }
+        .nav-merch-pill-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
+          padding: 4px 10px;
+          border-radius: 999px;
+          background: #071a2b;
+          color: #ffffff;
+          border: 1px solid rgba(255, 201, 40, 0.65);
+          font-size: 0.82rem;
+          font-weight: 700;
+          text-decoration: none;
+          cursor: pointer;
+          transition: transform 0.2s, box-shadow 0.2s;
+          white-space: nowrap;
+        }
+        .nav-merch-pill-link:hover {
+          transform: translateY(-1px);
+          box-shadow: 0 6px 16px rgba(7, 26, 43, 0.2);
+        }
+        .nav-coming-soon-badge {
+          background: #ffc928;
+          color: #071a2b;
+          font-size: 9px;
+          font-weight: 900;
+          letter-spacing: 0.04em;
+          padding: 2px 6px;
+          border-radius: 999px;
+          text-transform: uppercase;
+        }
       `}} />
 
       <motion.nav
-        className={`navbar ${isScrolled ? "navbar-scrolled" : ""} ${isDark ? "navbar-dark-theme" : ""}`}
+        className={`navbar navbar-christmas ${isScrolled ? "navbar-scrolled" : ""} ${isDark ? "navbar-dark-theme" : ""}`}
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
       >
         <div className="nav-brand">
-          <Link href="/" style={{ display: "flex", alignItems: "center" }}>
+          <Link href="/" className="nav-brand-wrap" title="World Fitness Zone">
             <Image
               src={isDark && !isScrolled ? logoDarkBg : logoImage}
               alt="World Fitness Zone"
@@ -177,6 +272,9 @@ export default function Navbar({ isScrolled, theme = "default" }) {
               style={{ objectFit: "contain", width: "auto" }}
               priority
             />
+            <span className="nav-xmas-dot" aria-hidden="true">
+              <Snowflake size={10} />
+            </span>
           </Link>
         </div>
 
@@ -221,6 +319,28 @@ export default function Navbar({ isScrolled, theme = "default" }) {
               </Link>
             );
           })}
+
+          <div className="nav-dropdown-container">
+            <div className="nav-merch-pill-link">
+              <ShoppingBag size={13} color="#ffc928" />
+              <span>Merch</span>
+              <span className="nav-coming-soon-badge">Coming Soon</span>
+            </div>
+            <div className="nav-dropdown-menu" style={{ minWidth: "265px", padding: "0.75rem 1rem" }}>
+              <div style={{ fontSize: "0.72rem", fontWeight: 800, color: "#155eef", letterSpacing: "0.06em", textTransform: "uppercase", marginBottom: "0.35rem" }}>
+                Launching 4 January
+              </div>
+              <div style={{ fontSize: "0.9rem", fontWeight: 800, color: "#071a2b", marginBottom: "0.3rem" }}>
+                Official WFZ Merch Store
+              </div>
+              <p style={{ fontSize: "0.8rem", color: "#475467", margin: "0 0 0.65rem", lineHeight: 1.45 }}>
+                Featuring our double-sided &ldquo;IN USE&rdquo; Microfiber Gym Towel &amp; training apparel.
+              </p>
+              <Link href="/blueprint" className="nav-dropdown-item" style={{ padding: "0.55rem 0.75rem", background: "#f8fafc", borderRadius: "8px", fontWeight: 700, fontSize: "0.82rem" }}>
+                Pre-Reserve Towel With Blueprint &rarr;
+              </Link>
+            </div>
+          </div>
         </div>
 
         <button
@@ -348,6 +468,17 @@ export default function Navbar({ isScrolled, theme = "default" }) {
                   </Link>
                 );
               })}
+              <Link
+                href="/blueprint"
+                className="mobile-nav-link"
+                onClick={() => setIsOpen(false)}
+                style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.5rem" }}
+              >
+                <span style={{ display: "inline-flex", alignItems: "center", gap: "0.45rem" }}>
+                  <ShoppingBag size={17} /> Merch Store (Jan 4)
+                </span>
+                <span className="nav-coming-soon-badge">Coming Soon</span>
+              </Link>
               <button
                 className="mobile-nav-cta"
                 onClick={handleContactClick}

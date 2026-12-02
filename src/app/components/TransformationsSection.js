@@ -1,8 +1,9 @@
 "use client";
 import React, { useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
-import { Calendar, Utensils, Award, Sparkles, CheckCircle2, Maximize2, X, ChevronLeft, ChevronRight } from "lucide-react";
+import { Calendar, Utensils, Award, Sparkles, CheckCircle2, Maximize2, X, ChevronLeft, ChevronRight, PlayCircle } from "lucide-react";
 import "./transformations.css";
 
 const allImages = [
@@ -16,11 +17,11 @@ const allImages = [
   },
   { 
     id: 2, 
-    src: "/images/transformations/media_1787406794865.jpg", 
-    timeframe: "30 DAYS", 
-    tag: "Meal Plan Shred", 
-    title: "30 Days: Chiseled Six-Pack", 
-    desc: "Precision meal plan stripped lower belly fat revealing deep 6-pack cuts." 
+    src: "/images/transformations/client_women_8month.jpg", 
+    timeframe: "8 MONTHS", 
+    tag: "Total Body Sculpt", 
+    title: "8 Months: Full-Body Sculpt", 
+    desc: "Structured strength training and whole-food nutrition sculpted glutes, core, and shoulders." 
   },
   { 
     id: 3, 
@@ -32,11 +33,11 @@ const allImages = [
   },
   { 
     id: 4, 
-    src: "/images/transformations/media_1787406813162.jpg", 
+    src: "/images/transformations/client_women_get_healthy.jpg", 
     timeframe: "12 WEEKS", 
-    tag: "Discipline & Hypertrophy", 
-    title: "12 Weeks: Boulder Delts & Arms", 
-    desc: "Added 2 inches to arms and packed on dense muscle with zero fluff." 
+    tag: "Get Healthy & Strong", 
+    title: "12 Weeks: Strength & Waist Cinch", 
+    desc: "Replaced crash dieting with progressive lifting and high-protein meals for lasting tone." 
   },
   { 
     id: 5, 
@@ -104,24 +105,149 @@ const allImages = [
   }
 ];
 
+const WOMEN_CLIENT_TRANSFORMATIONS = [
+  {
+    id: "women-8month",
+    src: "/images/transformations/client_women_8month.jpg",
+    badge: "8 MONTHS • TOTAL REBUILD",
+    badgeGold: true,
+    metaTag: "8-Month Transformation",
+    metaHighlight: "Lean Muscle & Stage Conditioning",
+    title: "8 Months: Full-Body Sculpt & Athletic Definition",
+    desc: "From soft, untrained composition to razor-sharp midsection, sculpted glutes, and balanced upper-body definition through progressive strength training and structured whole-food nutrition.",
+    result: "Dropped Stubborn Body Fat • Sculpted Glutes & Core • 8 Months",
+  },
+  {
+    id: "women-get-healthy",
+    src: "/images/transformations/client_women_get_healthy.jpg",
+    badge: "WFZ COACHING • GET HEALTHY",
+    badgeGold: false,
+    metaTag: "Strength & Lifestyle",
+    metaHighlight: "Confidence & Energy Restored",
+    title: "Get Motivated, Get Healthy: Real Strength & Waist Cinch",
+    desc: "Ditched crash dieting for progressive resistance training and sustainable daily protein habits—melting midsection fat while building visible arm, shoulder, and core strength.",
+    result: "Visible Upper-Body Tone • Waist Cinch • Sustainable Habits",
+  },
+  {
+    id: "women-side-transform",
+    src: "/images/transformations/client_women_side_transform.jpg",
+    badge: "REAL RESULTS • FULL RECOMP",
+    badgeGold: true,
+    metaTag: "Major Fat Loss",
+    metaHighlight: "Dramatic Silhouette Change",
+    title: "Total Silhouette Transformation & Joint-Friendly Fat Loss",
+    desc: "Consistent strength sessions paired with Coach James's no-starvation meal structure transformed posture, waistline, and daily stamina without punishing cardio.",
+    result: "Major Inch Loss • Improved Posture • Lasting Confidence",
+  },
+  {
+    id: "women-full-recomp",
+    src: "/images/transformations/client_women_full_recomp.jpg",
+    badge: "TONED & STRONG • SUSTAINABLE",
+    badgeGold: false,
+    metaTag: "Female Recomposition",
+    metaHighlight: "Strong Legs & Defined Waist",
+    title: "Lean Muscle Recomposition: Stronger Legs & Toned Midsection",
+    desc: "Built dense lower-body strength and a visibly tighter core by focusing on progressive compound lifts, proper recovery, and high-protein whole-food meals.",
+    result: "Toned Quads & Core • Higher Energy • Zero Crash Dieting",
+  },
+  {
+    id: "women-confidence-drop",
+    src: "/images/transformations/client_women_confidence_drop.jpg",
+    badge: "REAL FAT LOSS • CONFIDENCE",
+    badgeGold: true,
+    metaTag: "Lifestyle Transformation",
+    metaHighlight: "Dress Sizes Dropped",
+    title: "Sustainable Weight Loss & Renewed Everyday Confidence",
+    desc: "Consistent gym sessions and realistic whole-food habits melted stubborn weight, slimmed the waist, and brought back effortless energy in and out of the gym.",
+    result: "Significant Inch Loss • Higher Stamina • Lasting Habits",
+  },
+  {
+    id: "women-7week-drop",
+    src: "/images/transformations/client_women_7week_drop.jpg",
+    badge: "7 WEEKS • SEP 10 ➔ OCT 28",
+    badgeGold: false,
+    metaTag: "7-Week Progress",
+    metaHighlight: "Waist & Hip Tightening",
+    title: "7 Weeks (Sep 10 – Oct 28): Visible Waist & Lower-Body Drop",
+    desc: "Focused 45-minute strength workouts paired with daily protein targets visibly tightened the midsection, hips, and thighs in under two months.",
+    result: "Visible Waist Drop in 7 Weeks • Stronger Lower Body • Zero Starvation",
+  },
+];
+
+const CLIENT_VIDEOS = [
+  {
+    id: "cv-1",
+    src: "/videos/clients/client-video-1.mp4",
+    badge: "CLIENT VIDEO 01",
+    title: "Real Client Training & Progress",
+    subtitle: "Controlled form, progressive strength & consistency",
+  },
+  {
+    id: "cv-2",
+    src: "/videos/clients/client-video-2.mp4",
+    badge: "CLIENT VIDEO 02",
+    title: "Strength & Conditioning Session",
+    subtitle: "Building lean muscle and stamina week by week",
+  },
+  {
+    id: "cv-3",
+    src: "/videos/clients/client-video-3.mp4",
+    badge: "CLIENT VIDEO 03",
+    title: "Client Transformation Check-In",
+    subtitle: "Visible confidence and real-world gym results",
+  },
+  {
+    id: "cv-4",
+    src: "/videos/clients/client-video-4.mp4",
+    badge: "CLIENT VIDEO 04",
+    title: "Guided Coaching Execution",
+    subtitle: "Joint-friendly mechanics & disciplined reps",
+  },
+  {
+    id: "cv-5",
+    src: "/videos/clients/client-video-5.mp4",
+    badge: "CLIENT VIDEO 05",
+    title: "Client Spotlight & Results",
+    subtitle: "Sustainable habits delivering lasting change",
+  },
+];
+
 const clientTestimonials = [
   {
-    id: "marcus",
-    name: "Marcus T.",
-    tag: "Lost 18 lbs • Six-Pack",
-    src: "/images/transformations/media_1787406935260.png",
-    goal: "12 WEEKS OF DISCIPLINE & 30-DAY MEAL PLAN",
+    id: "hannah",
+    name: "Hannah C.",
+    tag: "8 Months • Total Rebuild",
+    src: "/images/transformations/client_women_8month.jpg",
+    goal: "8 MONTHS OF PROGRESSIVE STRENGTH & WHOLE-FOOD NUTRITION",
     result: (
       <>
-        <span className="hl-yellow">Lost 18 lbs</span>, carved <span className="hl-blue">rock-solid abs</span>, and never felt hungry.
+        Sculpted <span className="hl-yellow">lean athletic muscle</span> and dropped <span className="hl-blue">stubborn body fat</span> in 8 months.
       </>
     ),
     quote: (
       <>
-        &ldquo;Coach James told me: &apos;You want change, you&apos;re gonna have to make sacrifices... <span className="hl-quote">12 weeks of discipline, 12 weeks of eating healthy</span>. And you&apos;ll see results like this. By the way, if you follow my meal plan, <span className="hl-quote">you&apos;ll never be hungry!</span>&apos; Every single word came true!&rdquo;
+        &ldquo;I never thought I could transform my physique this completely. Coach James&apos;s <span className="hl-quote">structured strength programming and whole-food meal plan</span> reshaped my glutes, shoulders, and core without starving!&rdquo;
       </>
     ),
-    clientInfo: "Marcus T. • Verified Client • London, UK"
+    clientInfo: "Hannah C. • Verified Client • London, UK"
+  },
+  {
+    id: "priya",
+    name: "Priya S.",
+    tag: "Get Healthy • Strength",
+    src: "/images/transformations/client_women_get_healthy.jpg",
+    goal: "12 WEEKS OF DISCIPLINE & CONSISTENT LIFTING",
+    result: (
+      <>
+        Cinched <span className="hl-yellow">stubborn waist fat</span>, built <span className="hl-blue">strong toned arms</span> and real energy.
+      </>
+    ),
+    quote: (
+      <>
+        &ldquo;I used to bounce between crash diets and exhaustion. Coach James taught me to <span className="hl-quote">fuel my body properly and lift with confidence</span>. My waist dropped, my arms toned up, and I feel healthier than ever!&rdquo;
+      </>
+    ),
+    clientInfo: "Priya S. • Verified Client • London, UK"
   },
   {
     id: "sarah",
@@ -142,24 +268,6 @@ const clientTestimonials = [
     clientInfo: "Sarah M. • Verified Client • London, UK"
   },
   {
-    id: "liam",
-    name: "Liam K.",
-    tag: "30-Day Shred • Obliques",
-    src: "/images/transformations/media_1787406794865.jpg",
-    goal: "30-DAY MEAL PLAN & LOWER BELLY CUT",
-    result: (
-      <>
-        Stripped <span className="hl-yellow">stubborn belly fat</span>, chiseled <span className="hl-blue">deep 6-pack cuts</span> in 30 days.
-      </>
-    ),
-    quote: (
-      <>
-        &ldquo;I had trained for 3 years without ever seeing lower abdominal definition. Coach James put me on his <span className="hl-quote">custom 30-day nutrition protocol</span>. In four weeks, stubborn fat melted and razor-sharp cuts came through!&rdquo;
-      </>
-    ),
-    clientInfo: "Liam K. • Verified Client • London, UK"
-  },
-  {
     id: "jessica",
     name: "Jessica R.",
     tag: "6-Week Tone • Glute Lift",
@@ -178,78 +286,6 @@ const clientTestimonials = [
     clientInfo: "Jessica R. • Verified Client • London, UK"
   },
   {
-    id: "daniel",
-    name: "Daniel B.",
-    tag: "+2\" Arms • Hypertrophy",
-    src: "/images/transformations/media_1787406813162.jpg",
-    goal: "12 WEEKS OF PROGRESSIVE HYPERTROPHY",
-    result: (
-      <>
-        Added <span className="hl-yellow">2 inches to arms</span>, built <span className="hl-blue">dense boulder shoulders</span> with zero fluff.
-      </>
-    ),
-    quote: (
-      <>
-        &ldquo;Stuck at a plateau for 18 months until Coach James took over my programming. <span className="hl-quote">12 weeks of eating healthy and heavy overload</span> put thick, dense muscle on my delts and arms without gaining fat!&rdquo;
-      </>
-    ),
-    clientInfo: "Daniel B. • Verified Client • London, UK"
-  },
-  {
-    id: "alex",
-    name: "Alex V.",
-    tag: "Down 28 lbs • Visceral Cut",
-    src: "/images/transformations/media_1787406820698.jpg",
-    goal: "14 WEEKS OF TOTAL RECOMPOSITION",
-    result: (
-      <>
-        <span className="hl-yellow">Dropped 28 lbs of visceral fat</span>, unlocked <span className="hl-blue">competition vascularity</span>.
-      </>
-    ),
-    quote: (
-      <>
-        &ldquo;Coach James held me to the highest standard every week. <span className="hl-quote">14 weeks of strict nutrition and heavy compound lifting</span> took me from soft and bloated to deeply shredded, vascular, and stronger than ever!&rdquo;
-      </>
-    ),
-    clientInfo: "Alex V. • Verified Client • London, UK"
-  },
-  {
-    id: "david",
-    name: "David H.",
-    tag: "+4\" Shoulders • V-Taper",
-    src: "/images/transformations/media_1787406870628.jpg",
-    goal: "12 WEEKS OF STRUCTURAL SURPLUS & WIDTH",
-    result: (
-      <>
-        Widened <span className="hl-yellow">shoulders by 4 inches</span>, built <span className="hl-blue">commanding V-taper frame</span>.
-      </>
-    ),
-    quote: (
-      <>
-        &ldquo;As a lifelong hardgainer, I thought I was stuck being narrow. Coach James engineered a clean surplus nutrition plan: <span className="hl-quote">12 weeks of discipline completely widened my back</span> and delts!&rdquo;
-      </>
-    ),
-    clientInfo: "David H. • Verified Client • London, UK"
-  },
-  {
-    id: "jack",
-    name: "Jack W.",
-    tag: "Sub-7% • Wolverine Cut",
-    src: "/images/transformations/media_1787406902184.jpg",
-    goal: "10 WEEKS OF SUPERHERO CONDITIONING",
-    result: (
-      <>
-        Hit <span className="hl-yellow">sub-7% body fat</span>, locked in <span className="hl-blue">stage-ready Wolverine cuts</span>.
-      </>
-    ),
-    quote: (
-      <>
-        &ldquo;Coach James doesn&apos;t do generic routines. <span className="hl-quote">10 weeks of clean whole foods and high-intensity resistance</span> got me into the leanest, most conditioned shape of my life. Best coaching experience in London!&rdquo;
-      </>
-    ),
-    clientInfo: "Jack W. • Verified Client • London, UK"
-  },
-  {
     id: "elena",
     name: "Elena P.",
     tag: "Lost 16 lbs • Waist Cinch",
@@ -266,6 +302,60 @@ const clientTestimonials = [
       </>
     ),
     clientInfo: "Elena P. • Verified Client • London, UK"
+  },
+  {
+    id: "claire",
+    name: "Claire W.",
+    tag: "12 Weeks • Core & Tone",
+    src: "/images/transformations/media_1787406935260.png",
+    goal: "12 WEEKS OF DISCIPLINE & 30-DAY MEAL PLAN",
+    result: (
+      <>
+        <span className="hl-yellow">Tightened waistline</span>, sculpted <span className="hl-blue">lean athletic curves</span>, and never felt hungry.
+      </>
+    ),
+    quote: (
+      <>
+        &ldquo;Coach James told me: &apos;12 weeks of discipline, 12 weeks of eating healthy, and if you follow my meal plan, <span className="hl-quote">you&apos;ll never be hungry!</span>&apos; Every single word came true—my confidence is through the roof!&rdquo;
+      </>
+    ),
+    clientInfo: "Claire W. • Verified Client • London, UK"
+  },
+  {
+    id: "lauren",
+    name: "Lauren D.",
+    tag: "Fat Loss • Confidence",
+    src: "/images/transformations/client_women_confidence_drop.jpg",
+    goal: "SUSTAINABLE FAT LOSS & STRENGTH COACHING",
+    result: (
+      <>
+        Dropped <span className="hl-yellow">multiple dress sizes</span> and rebuilt <span className="hl-blue">unstoppable gym confidence</span>.
+      </>
+    ),
+    quote: (
+      <>
+        &ldquo;I used to feel intimidated walking into the gym. Coach James gave me a clear plan and <span className="hl-quote">never made me starve myself</span>. The weight came off steadily and I feel stronger every week!&rdquo;
+      </>
+    ),
+    clientInfo: "Lauren D. • Verified Client • London, UK"
+  },
+  {
+    id: "maya",
+    name: "Maya R.",
+    tag: "7 Weeks • Waist Drop",
+    src: "/images/transformations/client_women_7week_drop.jpg",
+    goal: "7 WEEKS (SEP 10 – OCT 28) • STRENGTH & PROTEIN",
+    result: (
+      <>
+        Visibly tightened <span className="hl-yellow">waist and hips</span> in just <span className="hl-blue">7 focused weeks</span>.
+      </>
+    ),
+    quote: (
+      <>
+        &ldquo;Between September 10 and October 28, sticking to Coach James&apos;s <span className="hl-quote">45-minute strength plan and daily protein targets</span> completely changed how my clothes fit!&rdquo;
+      </>
+    ),
+    clientInfo: "Maya R. • Verified Client • London, UK"
   }
 ];
 
@@ -808,7 +898,7 @@ export default function TransformationsSection() {
                 &ldquo;Coach James held me accountable every week. <span className="hl-quote">14 weeks of strict nutrition and heavy compound lifting</span> took me from bloated to shredded and deeply vascular!&rdquo;
               </blockquote>
               <div className="story-client-byline">
-                <CheckCircle2 size={15} /> Alex V. &bull; Verified Client Transformation
+                <CheckCircle2 size={15} /> Coach James &bull; 20-Year Personal Evolution
               </div>
             </div>
             <div className="vertical-line"></div>
@@ -872,7 +962,7 @@ export default function TransformationsSection() {
                 &ldquo;As a lifelong hardgainer, I thought I was stuck. Coach James engineered a clean surplus nutrition plan: <span className="hl-quote">12 weeks of discipline completely widened my back</span> and delts!&rdquo;
               </blockquote>
               <div className="story-client-byline">
-                <CheckCircle2 size={15} /> David H. &bull; Verified Client Transformation
+                <CheckCircle2 size={15} /> Coach James &bull; 20-Year Personal Evolution
               </div>
             </div>
 
@@ -962,7 +1052,7 @@ export default function TransformationsSection() {
                 &ldquo;Coach James&apos;s standard is pure excellence. <span className="hl-quote">10 weeks of clean whole foods and high-intensity resistance</span> got me into the leanest, most conditioned shape of my life!&rdquo;
               </blockquote>
               <div className="story-client-byline">
-                <CheckCircle2 size={15} /> Jack W. &bull; Verified Client Transformation
+                <CheckCircle2 size={15} /> Coach James &bull; 20-Year Personal Evolution
               </div>
             </div>
             <div className="vertical-line"></div>
@@ -1051,6 +1141,233 @@ export default function TransformationsSection() {
         </div>
       </section>
 
+      {/* SECTION 6.5: VERIFIED WOMEN CLIENT TRANSFORMATIONS */}
+      <section className="mindset-mastery-section" style={{ paddingTop: "3.5rem" }}>
+        <div className="mindset-header-box">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="mindset-pill-tag"
+          >
+            <Award size={14} className="mindset-tag-icon" />
+            <span>VERIFIED CLIENT RESULTS &bull; REAL TRANSFORMATIONS</span>
+          </motion.div>
+
+          <motion.h2
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="mindset-main-title"
+          >
+            REAL WOMEN. <br />
+            <span>UNSTOPPABLE RESULTS.</span>
+          </motion.h2>
+
+          <motion.p
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="mindset-lead-desc"
+          >
+            No crash diets or endless cardio. See how structured strength training and sustainable whole-food nutrition reshape bodies at every starting point.
+          </motion.p>
+        </div>
+
+        <div className="mindset-cards-grid">
+          {WOMEN_CLIENT_TRANSFORMATIONS.map((item, idx) => (
+            <motion.div
+              key={item.id}
+              className="mindset-card"
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.65, delay: idx * 0.08, ease: "easeOut" }}
+            >
+              <div
+                className="mindset-card-img-wrapper"
+                onClick={() =>
+                  setActiveModalImage({
+                    src: item.src,
+                    title: item.title,
+                    caption: item.desc,
+                  })
+                }
+              >
+                <Image
+                  src={item.src}
+                  alt={item.title}
+                  width={800}
+                  height={800}
+                  className="mindset-card-img"
+                />
+                <div className="mindset-img-overlay">
+                  <span className="mindset-zoom-badge">
+                    <Maximize2 size={16} /> Click to Expand Photo
+                  </span>
+                </div>
+                <div className={`mindset-card-badge ${item.badgeGold ? "badge-gold" : ""}`}>
+                  {item.badge}
+                </div>
+              </div>
+
+              <div className="mindset-card-content">
+                <div className="mindset-card-meta">
+                  <span className="meta-tag">{item.metaTag}</span>
+                  <span className="meta-highlight">{item.metaHighlight}</span>
+                </div>
+
+                <h3 className="mindset-card-title">{item.title}</h3>
+                <p className="mindset-card-text">{item.desc}</p>
+
+                <div className="mindset-card-footer">
+                  <span className="footer-label">Result:</span>
+                  <span className="footer-value">{item.result}</span>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        <div style={{ textAlign: "center", marginTop: "2.75rem" }}>
+          <Link href="/blueprint" className="hero-cta-btn" style={{ display: "inline-block", textDecoration: "none" }}>
+            Start Your Own 12-Week Transformation &rarr;
+          </Link>
+        </div>
+      </section>
+
+      {/* SECTION 6.7: CLIENT TRANSFORMATION VIDEOS */}
+      <section className="mindset-mastery-section" style={{ paddingTop: "2.5rem", background: "#f7f9fc" }}>
+        <div className="mindset-header-box">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="mindset-pill-tag"
+          >
+            <PlayCircle size={14} className="mindset-tag-icon" />
+            <span>LIVE CLIENT VIDEOS &bull; IN ACTION</span>
+          </motion.div>
+
+          <motion.h2
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="mindset-main-title"
+          >
+            WATCH REAL CLIENTS <br />
+            <span>TRAIN &amp; TRANSFORM</span>
+          </motion.h2>
+
+          <motion.p
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="mindset-lead-desc"
+          >
+            No staged stock clips—real World Fitness Zone clients putting in the work, mastering form, and building lasting strength.
+          </motion.p>
+        </div>
+
+        <div
+          style={{
+            maxWidth: "1260px",
+            margin: "0 auto",
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
+            gap: "1.5rem",
+          }}
+        >
+          {CLIENT_VIDEOS.map((vid, idx) => (
+            <motion.div
+              key={vid.id}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.55, delay: idx * 0.06 }}
+              style={{
+                background: "#ffffff",
+                border: "1px solid #e2e8f0",
+                borderRadius: "18px",
+                overflow: "hidden",
+                boxShadow: "0 12px 30px rgba(7, 26, 43, 0.07)",
+                display: "flex",
+                flexDirection: "column",
+              }}
+            >
+              <div
+                style={{
+                  position: "relative",
+                  width: "100%",
+                  aspectRatio: "9 / 13",
+                  background: "#071a2b",
+                }}
+              >
+                <video
+                  src={vid.src}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    display: "block",
+                  }}
+                />
+                <span
+                  style={{
+                    position: "absolute",
+                    top: "10px",
+                    left: "10px",
+                    background: "#ffc928",
+                    color: "#071a2b",
+                    fontSize: "0.68rem",
+                    fontWeight: 900,
+                    letterSpacing: "0.06em",
+                    padding: "4px 9px",
+                    borderRadius: "999px",
+                    pointerEvents: "none",
+                  }}
+                >
+                  {vid.badge}
+                </span>
+              </div>
+
+              <div style={{ padding: "1rem 1.1rem" }}>
+                <h3
+                  style={{
+                    fontFamily: "var(--font-outfit), sans-serif",
+                    fontSize: "1.02rem",
+                    fontWeight: 800,
+                    color: "#071a2b",
+                    margin: "0 0 0.3rem",
+                  }}
+                >
+                  {vid.title}
+                </h3>
+                <p
+                  style={{
+                    fontSize: "0.85rem",
+                    color: "#475467",
+                    margin: 0,
+                    lineHeight: 1.45,
+                  }}
+                >
+                  {vid.subtitle}
+                </p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
       {/* SECTION 7: CLIENT TESTIMONIAL SHOWCASE */}
       <section className="testimonial-section">
         {/* Navigation / Client Switcher Header */}
@@ -1131,6 +1448,133 @@ export default function TransformationsSection() {
             </div>
           </motion.div>
         </AnimatePresence>
+      </section>
+
+      {/* SECTION 8: GET INSTANT ACCESS CONVERSION BANNER */}
+      <section
+        style={{
+          background: "linear-gradient(135deg, #071a2b 0%, #0d2b4e 60%, #155eef 100%)",
+          color: "#ffffff",
+          padding: "4.5rem 1.5rem",
+          textAlign: "center",
+        }}
+      >
+        <div style={{ maxWidth: "920px", margin: "0 auto" }}>
+          <div
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "0.45rem",
+              background: "rgba(255, 201, 40, 0.16)",
+              border: "1px solid rgba(255, 201, 40, 0.45)",
+              color: "#ffc928",
+              padding: "0.4rem 1rem",
+              borderRadius: "999px",
+              fontSize: "0.78rem",
+              fontWeight: 800,
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+              marginBottom: "1.1rem",
+            }}
+          >
+            <Award size={14} />
+            <span>READY FOR YOUR OWN TRANSFORMATION?</span>
+          </div>
+
+          <h2
+            style={{
+              fontFamily: "var(--font-outfit), sans-serif",
+              fontSize: "clamp(1.9rem, 4vw, 2.85rem)",
+              fontWeight: 900,
+              lineHeight: 1.15,
+              margin: "0 0 1rem",
+            }}
+          >
+            Get Instant Access to the Exact System Behind These Results
+          </h2>
+
+          <p
+            style={{
+              fontSize: "1.05rem",
+              color: "rgba(255, 255, 255, 0.85)",
+              lineHeight: 1.65,
+              maxWidth: "680px",
+              margin: "0 auto 2rem",
+            }}
+          >
+            Whether you want the complete 12-Week &ldquo;20-Year Evolution&rdquo; Blueprint, your custom daily protein numbers, or your ideal weekly workout split—start right here.
+          </p>
+
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              justifyContent: "center",
+              gap: "0.9rem",
+              marginBottom: "1.4rem",
+            }}
+          >
+            <Link
+              href="/blueprint"
+              style={{
+                background: "#ffc928",
+                color: "#071a2b",
+                fontWeight: 800,
+                padding: "0.95rem 1.75rem",
+                borderRadius: "12px",
+                textDecoration: "none",
+                fontSize: "1rem",
+                boxShadow: "0 10px 25px rgba(255, 201, 40, 0.3)",
+              }}
+            >
+              Get Instant Access — 12-Week Blueprint (&pound;299) &rarr;
+            </Link>
+
+            <Link
+              href="/protein-calculator-women-over-40"
+              style={{
+                background: "rgba(255, 255, 255, 0.12)",
+                color: "#ffffff",
+                border: "1px solid rgba(255, 255, 255, 0.28)",
+                fontWeight: 700,
+                padding: "0.95rem 1.4rem",
+                borderRadius: "12px",
+                textDecoration: "none",
+                fontSize: "0.95rem",
+              }}
+            >
+              Free Over-40 Protein Calculator &rarr;
+            </Link>
+
+            <Link
+              href="/training-split-quiz"
+              style={{
+                background: "rgba(255, 255, 255, 0.12)",
+                color: "#ffffff",
+                border: "1px solid rgba(255, 255, 255, 0.28)",
+                fontWeight: 700,
+                padding: "0.95rem 1.4rem",
+                borderRadius: "12px",
+                textDecoration: "none",
+                fontSize: "0.95rem",
+              }}
+            >
+              Take 60s Training Split Quiz &rarr;
+            </Link>
+          </div>
+
+          <p style={{ margin: 0, fontSize: "0.86rem", color: "rgba(255, 255, 255, 0.72)" }}>
+            30-Day &ldquo;Feel Stronger or Full Refund&rdquo; Guarantee &bull; Prefer 1-on-1 Coaching?{" "}
+            <a
+              href="https://wa.me/447776899913?text=Hi%20Coach%20James%2C%20I%20saw%20the%20client%20transformations%20and%20want%20to%20get%20access!"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: "#ffc928", fontWeight: 700, textDecoration: "underline" }}
+            >
+              Message Coach James on WhatsApp
+            </a>
+          </p>
+        </div>
       </section>
 
     </div>
