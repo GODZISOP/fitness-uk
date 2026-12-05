@@ -8,11 +8,11 @@ import {
   Mail,
   ArrowRight,
   RotateCcw,
-  Sparkles,
   Clock,
 } from "lucide-react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import ToolAccessGate from "../components/ToolAccessGate";
 import "../blueprint/blueprint.css";
 
 const QUIZ_STORAGE_KEY = "wfz_split_quiz_state_v1";
@@ -341,9 +341,17 @@ export default function TrainingSplitQuizPage() {
 
         <section className="bp-section bp-section-soft" style={{ paddingTop: "3rem" }}>
           <div className="bp-container" style={{ maxWidth: "760px" }}>
+            <ToolAccessGate
+              toolName="60-Second Training Split Quiz"
+              toolSlug="training_split_quiz"
+              onVerified={(u) => {
+                if (!name && u?.name) setName(u.name);
+                if (!email && u?.email) setEmail(u.email);
+              }}
+            >
             {loadingQuiz ? (
               <div className="wfz-tool-card" style={{ textAlign: "center", padding: "3.5rem 2rem" }}>
-                <Sparkles size={28} color="#155eef" style={{ marginBottom: "0.75rem" }} />
+                <ClipboardCheck size={28} color="#155eef" style={{ marginBottom: "0.75rem" }} />
                 <h2 style={{ fontFamily: "var(--font-outfit), sans-serif", fontSize: "1.35rem", fontWeight: 800, marginBottom: "0.4rem" }}>
                   Preparing Your Fresh Weekly Quiz Questions...
                 </h2>
@@ -494,6 +502,7 @@ export default function TrainingSplitQuizPage() {
                 </div>
               </div>
             )}
+            </ToolAccessGate>
           </div>
         </section>
       </div>

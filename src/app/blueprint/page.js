@@ -6,7 +6,6 @@ import Link from "next/link";
 import {
   CheckCircle2,
   ShieldCheck,
-  Sparkles,
   Dumbbell,
   Video,
   Utensils,
@@ -20,9 +19,11 @@ import {
   ArrowRight,
   Gift,
   AlertCircle,
+  Calendar,
 } from "lucide-react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import ConsultationModal from "../components/ConsultationModal";
 import evolutionPoster from "../hero-20-years-v2.jpg";
 import "./blueprint.css";
 
@@ -154,8 +155,8 @@ export default function BlueprintPage() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
   const [includeTowelBump, setIncludeTowelBump] = useState(false);
-  const [paymentPlan, setPaymentPlan] = useState("one-time");
   const [isEnrollOpen, setIsEnrollOpen] = useState(false);
+  const [consultOpen, setConsultOpen] = useState(false);
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -171,10 +172,7 @@ export default function BlueprintPage() {
   }, []);
 
   const totalAmount = includeTowelBump ? "£316.99" : "£299";
-  const paymentPreferenceLabel =
-    paymentPlan === "klarna"
-      ? "3 interest-free monthly payments of £99.67 (Klarna / Clearpay)"
-      : "One-Time Investment (£299)";
+  const paymentPreferenceLabel = "One-Time Investment (£299)";
 
   const handleOpenEnroll = () => {
     setStatus({ type: "", text: "" });
@@ -234,7 +232,7 @@ export default function BlueprintPage() {
             <div className="bp-hero-grid">
               <div>
                 <div className="bp-eyebrow">
-                  <Sparkles size={14} />
+                  <Dumbbell size={14} />
                   <span>FOR WOMEN OVER 40 READY FOR REAL, LASTING STRENGTH</span>
                 </div>
 
@@ -246,10 +244,21 @@ export default function BlueprintPage() {
                   No punishing 6-day bootcamps. No starvation diets. No wrecked knees or lower back flare-ups. Follow the exact 12-week progressive strength and joint-mobility system distilled from 20+ years of real-world coaching and personal transformation—complete with step-by-step visual workout cards and personal form checks.
                 </p>
 
-                <button type="button" onClick={handleOpenEnroll} className="bp-cta-btn">
-                  <span>Join the 12-Week Blueprint — £299 (or 3 interest-free payments of £99.67 with Klarna)</span>
-                  <ArrowRight size={18} />
-                </button>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", alignItems: "center" }}>
+                  <button type="button" onClick={handleOpenEnroll} className="bp-cta-btn">
+                    <span>Join the 12-Week Blueprint — £299 One-Time</span>
+                    <ArrowRight size={18} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setConsultOpen(true)}
+                    className="bp-cta-btn bp-cta-btn-navy"
+                    style={{ border: "1px solid rgba(255,255,255,0.28)" }}
+                  >
+                    <Calendar size={17} />
+                    <span>Book Free Consultation</span>
+                  </button>
+                </div>
 
                 <div className="bp-microcopy">
                   <span>Instant digital access</span>
@@ -490,27 +499,8 @@ export default function BlueprintPage() {
               </div>
 
               <div style={{ textAlign: "center", padding: "1.5rem", background: "#eaf2ff", borderRadius: "18px" }}>
-                <div style={{ marginBottom: "1rem" }}>
-                  <div className="wfz-toggle-group">
-                    <button
-                      type="button"
-                      className={`wfz-toggle-btn ${paymentPlan === "one-time" ? "active" : ""}`}
-                      onClick={() => setPaymentPlan("one-time")}
-                    >
-                      One-Time: £299
-                    </button>
-                    <button
-                      type="button"
-                      className={`wfz-toggle-btn ${paymentPlan === "klarna" ? "active" : ""}`}
-                      onClick={() => setPaymentPlan("klarna")}
-                    >
-                      3 Payments: £99.67 / mo
-                    </button>
-                  </div>
-                </div>
-
                 <div style={{ fontFamily: "var(--font-outfit), sans-serif", fontSize: "clamp(1.6rem, 3vw, 2.2rem)", fontWeight: 900, color: "#071a2b", marginBottom: "0.5rem" }}>
-                  One-Time Investment: £299 (Or 3 monthly payments of £99.67)
+                  One-Time Investment: £299
                 </div>
                 {includeTowelBump && (
                   <p style={{ margin: "0 0 1rem", fontWeight: 700, color: "#155eef", fontSize: "0.92rem" }}>
@@ -523,7 +513,7 @@ export default function BlueprintPage() {
                 </button>
 
                 <p style={{ margin: "0.85rem 0 0", fontSize: "0.82rem", color: "#475569", fontWeight: 600 }}>
-                  Online card / Apple Pay / Google Pay / Klarna checkout is launching shortly — reserve your spot below for instant email onboarding.
+                  One-time online card / Apple Pay / Google Pay checkout is launching shortly — reserve your spot below for instant email onboarding.
                 </p>
               </div>
 
@@ -609,13 +599,13 @@ export default function BlueprintPage() {
               Reserve Your 12-Week Blueprint Spot
             </h3>
             <p style={{ fontSize: "0.92rem", color: "#475467", lineHeight: 1.55, marginBottom: "1.25rem" }}>
-              Enter your details below to lock in your spot &amp; bonuses. Online card/Klarna checkout is coming soon — we&apos;ll email your confirmation immediately.
+              Enter your details below to lock in your spot &amp; bonuses. Online one-time checkout is coming soon — we&apos;ll email your confirmation immediately.
             </p>
 
             <div style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "14px", padding: "0.95rem 1.1rem", marginBottom: "1.15rem", fontSize: "0.9rem" }}>
               <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "0.35rem" }}>
                 <span>Plan Option:</span>
-                <strong>{paymentPlan === "klarna" ? "3x £99.67 (Klarna)" : "£299 One-Time"}</strong>
+                <strong>£299 One-Time</strong>
               </div>
               <label style={{ display: "flex", alignItems: "center", gap: "0.5rem", cursor: "pointer", marginTop: "0.5rem", fontWeight: 600 }}>
                 <input
@@ -682,6 +672,7 @@ export default function BlueprintPage() {
         </div>
       )}
 
+      <ConsultationModal isOpen={consultOpen} onClose={() => setConsultOpen(false)} />
       <Footer />
     </>
   );

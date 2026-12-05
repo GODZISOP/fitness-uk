@@ -1,12 +1,15 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { Flame, Trophy } from "lucide-react";
+import { Flame, Trophy, Calendar } from "lucide-react";
 import heroImage from "../hero-20-years-v2.jpg";
+import ConsultationModal from "./ConsultationModal";
 
 export default function HeroSection() {
+  const [consultOpen, setConsultOpen] = useState(false);
   // Interactive 3D tilt springs for desktop poster showcase
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -47,7 +50,7 @@ export default function HeroSection() {
             Week 1 is preparation, followed by 12 weeks of momentum, hard work, and mental &amp; physical discipline. Our goal isn&apos;t to keep you indefinitely—it&apos;s to get you results in maximum 13 weeks, and help you move forward.
           </p>
 
-          <div className="hero-actions">
+          <div className="hero-actions" style={{ flexWrap: "wrap" }}>
             <a
               href="https://wa.me/447776899913?text=Hi%20Coach%20James%2C%20I%27d%20like%20to%20get%20started%20with%20World%20Fitness%20Zone!"
               target="_blank"
@@ -57,6 +60,24 @@ export default function HeroSection() {
             >
               Let&apos;s Get Started →
             </a>
+            <button
+              type="button"
+              onClick={() => setConsultOpen(true)}
+              className="btn-secondary"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "6px",
+                background: "#071a2b",
+                color: "#ffc928",
+                borderColor: "#071a2b",
+                cursor: "pointer",
+              }}
+            >
+              <Calendar size={16} />
+              <span>Book Free Consultation</span>
+            </button>
             <Link
               href="/about"
               className="btn-secondary"
@@ -129,6 +150,8 @@ export default function HeroSection() {
           </div>
         </div>
       </div>
+
+      <ConsultationModal isOpen={consultOpen} onClose={() => setConsultOpen(false)} />
     </main>
   );
 }

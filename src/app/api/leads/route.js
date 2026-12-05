@@ -1,5 +1,6 @@
 import nodemailer from "nodemailer";
 import { NextResponse } from "next/server";
+import { saveSubscriber } from "@/lib/subscribers";
 
 function createTransporter() {
   return nodemailer.createTransport({
@@ -104,9 +105,78 @@ function buildUserEmailContent({ type, name, payload }) {
     };
   }
 
+  if (type === "consultation_booking") {
+    const {
+      preferredTime = "Flexible",
+      goal = "12-Week / 13-Week Transformation",
+      notes = "",
+    } = payload || {};
+
+    return {
+      subject: `Free Consultation Request Confirmed — World Fitness Zone`,
+      html: `
+        <div style="font-family:Arial,sans-serif;max-width:620px;margin:0 auto;color:#071A2B;background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;">
+          <div style="background:#071A2B;color:#ffffff;padding:24px 28px;">
+            <div style="color:#FFC928;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;">World Fitness Zone • Free Consultation</div>
+            <h1 style="margin:8px 0 0;font-size:22px;line-height:1.3;">We&apos;ve Received Your Consultation Request, ${safeName}!</h1>
+          </div>
+          <div style="padding:24px 28px;line-height:1.6;">
+            <p>Thank you for booking a Free Fitness &amp; Nutrition Consultation with Coach James&apos;s team.</p>
+            <div style="background:#F7F9FC;border:1px solid #dbeafe;border-radius:12px;padding:16px 18px;margin:18px 0;">
+              <p style="margin:5px 0;"><strong>Primary Goal:</strong> ${escapeHtml(goal)}</p>
+              <p style="margin:5px 0;"><strong>Preferred Time Window:</strong> ${escapeHtml(preferredTime)}</p>
+              ${notes ? `<p style="margin:5px 0;"><strong>Notes:</strong> ${escapeHtml(notes)}</p>` : ""}
+            </div>
+            <p>Coach James will reach out shortly via email/WhatsApp with your direct calendar slot (Calendly link integration launching soon).</p>
+            <p style="margin-top:18px;">Need to lock in your slot sooner? Reply directly to this email or WhatsApp Coach James on <strong>+44 7776899913</strong>.</p>
+          </div>
+        </div>
+      `,
+    };
+  }
+
+  if (type === "tier3_questionnaire") {
+    const {
+      answersSummary = [],
+    } = payload || {};
+
+    const answerList = Array.isArray(answersSummary)
+      ? answersSummary.map((a) => `<li>${escapeHtml(a)}</li>`).join("")
+      : "";
+
+    return {
+      subject: `Your Recommended Plan: Tier 3 VIP (13-Week Transformation) — World Fitness Zone`,
+      html: `
+        <div style="font-family:Arial,sans-serif;max-width:620px;margin:0 auto;color:#071A2B;background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;">
+          <div style="background:#071A2B;color:#ffffff;padding:24px 28px;">
+            <div style="color:#FFC928;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;">World Fitness Zone • Meal Plan &amp; Tier Assessment</div>
+            <h1 style="margin:8px 0 0;font-size:22px;line-height:1.3;">Your Recommended Tier, ${safeName}: Tier 3 VIP</h1>
+          </div>
+          <div style="padding:24px 28px;line-height:1.6;">
+            <div style="background:#FFFBEB;border-left:4px solid #FFC928;padding:16px 18px;border-radius:8px;margin-bottom:18px;">
+              <div style="font-size:12px;font-weight:700;color:#B45309;text-transform:uppercase;">Why Tier 3 Is Recommended</div>
+              <p style="margin:6px 0 0;"><strong>Your eating habits need to be completely reset</strong> in order for you to reach your goal within 13 weeks—and that requires full hands-on meal accountability, unlimited 1-on-1 gym coaching, and 24-hour support.</p>
+            </div>
+            <h3 style="margin-top:16px;color:#155EEF;">Everything Included in Tier 3 (13-Week Transformation):</h3>
+            <ul>
+              <li>Direct meal plan tailored to you &amp; reviewed every month (never go hungry)</li>
+              <li>121 online video call whilst at the gym</li>
+              <li>24-hour direct support</li>
+              <li><strong>Unlimited 121 Gym training with the owner of World Fitness Zone</strong> at any gym you choose</li>
+              <li>Personalized training &amp; bespoke training cards tailored specifically to your goal</li>
+              <li>FREE Official WFZ &ldquo;IN USE&rdquo; microfiber gym towel</li>
+            </ul>
+            ${answerList ? `<p style="margin-top:16px;"><strong>Your Questionnaire Summary:</strong></p><ul>${answerList}</ul>` : ""}
+            <p style="margin-top:20px;">Reply directly to this email or WhatsApp Coach James on <strong>+44 7776899913</strong> to start your 13-week Tier 3 transformation this week.</p>
+          </div>
+        </div>
+      `,
+    };
+  }
+
   if (type === "blueprint_reservation") {
     const {
-      paymentPreference = "One-Time (£299) — Reservation",
+      paymentPreference = "One-Time Investment (£299)",
       includeTowelBump = false,
       totalEstimate = "£299",
     } = payload || {};
@@ -182,6 +252,13 @@ export async function POST(req) {
 
     const transporter = createTransporter();
     const userMail = buildUserEmailContent({ type, name: cleanName, payload });
+
+    // Save email to weekly coaching newsletter list (non-blocking)
+    try {
+      await saveSubscriber({ email: cleanEmail, name: cleanName, source: type });
+    } catch {
+      // Never block lead delivery on subscriber storage
+    }
 
     // 1. Send automatic result / resource email directly to the user
     await transporter.sendMail({

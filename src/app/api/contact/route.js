@@ -1,5 +1,6 @@
 import nodemailer from 'nodemailer';
 import { NextResponse } from 'next/server';
+import { saveSubscriber } from '@/lib/subscribers';
 
 export async function POST(req) {
   try {
@@ -29,6 +30,12 @@ export async function POST(req) {
     };
 
     await transporter.sendMail(mailOptions);
+
+    try {
+      await saveSubscriber({ email, name, source: 'contact_form' });
+    } catch {
+      // Never block contact confirmation
+    }
 
     // Send automatic confirmation email to the visitor
     await transporter.sendMail({

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Calculator, Mail, CheckCircle2, ArrowRight, Flame, ShieldCheck } from "lucide-react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import ToolAccessGate from "../components/ToolAccessGate";
 import "../blueprint/blueprint.css";
 
 const ACTIVITY_LEVELS = [
@@ -142,6 +143,14 @@ export default function ProteinCalculatorPage() {
 
         <section className="bp-section bp-section-soft" style={{ paddingTop: "3rem" }}>
           <div className="bp-container">
+            <ToolAccessGate
+              toolName="Over-40 Protein & Calorie Calculator"
+              toolSlug="protein_calculator"
+              onVerified={(u) => {
+                if (!name && u?.name) setName(u.name);
+                if (!email && u?.email) setEmail(u.email);
+              }}
+            >
             <div className="bp-grid-2" style={{ alignItems: "start" }}>
               {/* LEFT: INPUT CONTROLS */}
               <div className="wfz-tool-card">
@@ -348,6 +357,7 @@ export default function ProteinCalculatorPage() {
                 </div>
               </div>
             </div>
+            </ToolAccessGate>
           </div>
         </section>
       </div>
