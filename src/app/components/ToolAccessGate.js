@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Lock, Mail, KeyRound, CheckCircle2, RotateCcw } from "lucide-react";
+import { Lock, Mail, KeyRound, CheckCircle2, RotateCcw, AlertCircle } from "lucide-react";
 
 const ACCESS_STORAGE_KEY = "wfz_verified_access_v1";
 
@@ -65,7 +65,9 @@ export default function ToolAccessGate({ toolName, toolSlug, onVerified, childre
       }
       setToken(data.token);
       setStep("code");
-      setInfoMsg(`We sent a 6-digit access code to ${email.trim()}.`);
+      setInfoMsg(
+        `We sent a 6-digit access code to ${email.trim()}. Can't find it in your inbox? Please check your Spam or Junk folder.`
+      );
     } catch (err) {
       setErrorMsg(err?.message || "Failed to send verification code.");
     } finally {
@@ -284,6 +286,27 @@ export default function ToolAccessGate({ toolName, toolSlug, onVerified, childre
               style={{ letterSpacing: "4px", fontWeight: 800, fontSize: "1.1rem", textAlign: "center" }}
               required
             />
+          </div>
+
+          <div
+            style={{
+              display: "flex",
+              alignItems: "flex-start",
+              gap: "0.55rem",
+              background: "#fffbeb",
+              border: "1px solid #fde68a",
+              color: "#92400e",
+              borderRadius: "10px",
+              padding: "0.7rem 0.85rem",
+              fontSize: "0.84rem",
+              lineHeight: 1.45,
+            }}
+          >
+            <AlertCircle size={16} style={{ flexShrink: 0, marginTop: "2px" }} />
+            <span>
+              <strong>Can&apos;t see the code in your inbox?</strong> Please check your{" "}
+              <strong>Spam or Junk folder</strong> (it arrives from <em>World Fitness Zone</em>).
+            </span>
           </div>
 
           {errorMsg && (
