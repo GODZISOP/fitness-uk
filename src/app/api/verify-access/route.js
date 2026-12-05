@@ -79,6 +79,36 @@ export async function POST(req) {
         return NextResponse.json({ error: "Incorrect access code. Please check your inbox and try again." }, { status: 400 });
       }
 
+      // Send automatic confirmation email to user acknowledging their unlocked access & team receipt
+      if (process.env.EMAIL_USER && process.env.EMAIL_PASS) {
+        try {
+          const transporter = createTransporter();
+          await transporter.sendMail({
+            from: `"World Fitness Zone" <${process.env.EMAIL_USER}>`,
+            to: payload.email,
+            replyTo: "worldfitnesszone@consultant.com",
+            subject: "Access Unlocked & Request Received — World Fitness Zone",
+            html: `
+              <div style="font-family:Arial,sans-serif;max-width:580px;margin:0 auto;color:#071A2B;background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;">
+                <div style="background:#071A2B;color:#ffffff;padding:22px 26px;">
+                  <div style="color:#FFC928;font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;">World Fitness Zone • Access Confirmed</div>
+                  <h1 style="margin:8px 0 0;font-size:21px;">Welcome, ${escapeHtml(payload.name || "Member")}!</h1>
+                </div>
+                <div style="padding:24px 26px;line-height:1.6;">
+                  <p>Your access to our interactive <strong>Protein Calculator &amp; Training Split Quiz</strong> is now unlocked.</p>
+                  <div style="background:#EAF2FF;border-left:4px solid #155EEF;border-radius:10px;padding:14px 16px;margin:18px 0;">
+                    <strong>We&apos;ve Received Your Request:</strong> Our team at World Fitness Zone has received your details and will send helpful program guidance your way.
+                  </div>
+                  <p style="font-size:14px;color:#475467;">Have questions or want personal coaching? Reply directly to this email or WhatsApp Coach James at <strong>+44 7776899913</strong>.</p>
+                </div>
+              </div>
+            `,
+          });
+        } catch {
+          // Non-blocking: verification succeeds even if follow-up email fails
+        }
+      }
+
       return NextResponse.json(
         {
           verified: true,
@@ -137,7 +167,7 @@ export async function POST(req) {
               <div style="font-size:34px;font-weight:900;letter-spacing:8px;color:#071A2B;font-family:monospace;">${generatedCode}</div>
               <div style="font-size:12px;color:#64748b;margin-top:6px;">Valid for 15 minutes</div>
             </div>
-            <p style="font-size:14px;color:#475467;">Questions about your fitness goals? Reply directly to this email or WhatsApp Coach James at <strong>+44 7776899913</strong>.</p>
+            <p style="font-size:14px;color:#475467;">Our coaching team has received your request and is ready to help. Questions about your fitness goals? Reply directly to this email or WhatsApp Coach James at <strong>+44 7776899913</strong>.</p>
           </div>
         </div>
       `,

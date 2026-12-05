@@ -24,6 +24,27 @@ function escapeHtml(value) {
     .replace(/'/g, "&#39;");
 }
 
+const TEAM_RECEIVED_FOOTER = `
+  <div style="margin-top:22px;background:#EAF2FF;border-left:4px solid #155EEF;border-radius:10px;padding:14px 16px;font-size:13.5px;line-height:1.55;color:#071A2B;">
+    <strong>Request Received by World Fitness Zone:</strong> Our coaching team has received your submission and details. Coach James or a team member will review them and reach out to you shortly.<br/>
+    Need anything faster? Reply directly to this email or WhatsApp us on <strong>+44 7776899913</strong>.
+  </div>
+`;
+
+function withTeamConfirmation(mail) {
+  // Inject before the final closing wrapper divs of the email card
+  const idx = mail.html.lastIndexOf("</div>\n        </div>");
+  const idxCompact = mail.html.lastIndexOf("</div>\n      </div>");
+  const targetIdx = idx !== -1 ? idx : idxCompact;
+  if (targetIdx !== -1) {
+    return {
+      ...mail,
+      html: mail.html.slice(0, targetIdx) + TEAM_RECEIVED_FOOTER + mail.html.slice(targetIdx),
+    };
+  }
+  return { ...mail, html: mail.html + TEAM_RECEIVED_FOOTER };
+}
+
 function buildUserEmailContent({ type, name, payload }) {
   const safeName = escapeHtml(name || "Friend");
 
@@ -251,7 +272,7 @@ export async function POST(req) {
     }
 
     const transporter = createTransporter();
-    const userMail = buildUserEmailContent({ type, name: cleanName, payload });
+    const userMail = withTeamConfirmation(buildUserEmailContent({ type, name: cleanName, payload }));
 
     // Save email to weekly coaching newsletter list (non-blocking)
     try {
