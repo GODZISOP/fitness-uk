@@ -21,7 +21,7 @@ const STEPS = [
   },
 ];
 
-export default function DumbbellAnimation() {
+export default function DumbbellAnimation({ darkTheme = false }) {
   const [isMobile, setIsMobile] = useState(false);
   const canvasRef  = useRef(null);
   const spacerRef  = useRef(null);
@@ -208,19 +208,55 @@ export default function DumbbellAnimation() {
   // ── MOBILE LAYOUT (Single Full Viewport Section, 1 Image: ezgif-frame-161.png) ──
   if (isMobile) {
     return (
-      <section className="mobile-single-dumbbell-section">
+      <section
+        className={`mobile-single-dumbbell-section ${darkTheme ? "wfz-dumbbell-dark" : ""}`}
+        style={
+          darkTheme
+            ? {
+                background: "radial-gradient(circle at 50% 25%, rgba(29,155,240,0.16), #040a14 70%)",
+                color: "#ffffff",
+              }
+            : undefined
+        }
+      >
         <div className="mobile-single-dumbbell-container">
-          <span className="mobile-badge">PRECISION ENGINEERED</span>
+          <span
+            className="mobile-badge"
+            style={
+              darkTheme
+                ? {
+                    background: "rgba(29,155,240,0.16)",
+                    color: "#38bdf8",
+                    border: "1px solid rgba(56,189,248,0.35)",
+                  }
+                : undefined
+            }
+          >
+            PRECISION ENGINEERED
+          </span>
           
-          <h2 className="mobile-single-title">
+          <h2 className="mobile-single-title" style={darkTheme ? { color: "#ffffff" } : undefined}>
             Built for<br />Performance
           </h2>
 
-          <p className="mobile-single-desc">
+          <p className="mobile-single-desc" style={darkTheme ? { color: "#cbd5e1" } : undefined}>
             Every component engineered to maximise your output. Technique and form — refined through expert guidance.
           </p>
 
-          <div className="mobile-single-img-wrapper">
+          <div
+            className="mobile-single-img-wrapper"
+            style={
+              darkTheme
+                ? {
+                    background: "#ffffff",
+                    borderRadius: "20px",
+                    padding: "10px 14px",
+                    border: "1px solid rgba(56,189,248,0.45)",
+                    boxShadow: "0 18px 46px rgba(0,0,0,0.6), 0 0 28px rgba(29,155,240,0.22)",
+                  }
+                : undefined
+            }
+          >
             <Image
               src="/dumbbell-frames/ezgif-frame-161.png"
               alt="Precision Engineered Dumbbell"
@@ -259,7 +295,9 @@ export default function DumbbellAnimation() {
           opacity: 0,
           zIndex: 10,
           overflow: "hidden",
-          backgroundColor: "#FFFFFF",
+          background: darkTheme
+            ? "radial-gradient(circle at 50% 25%, rgba(29,155,240,0.16), #040a14 68%)"
+            : "#FFFFFF",
         }}
       >
         {/* Text above dumbbell */}
@@ -287,7 +325,9 @@ export default function DumbbellAnimation() {
                 display: "inline-block",
                 fontSize: "11px", fontWeight: 700,
                 letterSpacing: "0.18em", textTransform: "uppercase",
-                color: "#1C3A5E", background: "#EAF2FF",
+                color: darkTheme ? "#38bdf8" : "#1C3A5E",
+                background: darkTheme ? "rgba(29,155,240,0.16)" : "#EAF2FF",
+                border: darkTheme ? "1px solid rgba(56,189,248,0.35)" : "none",
                 padding: "5px 14px", borderRadius: "100px", marginBottom: "12px",
               }}>
                 {step.tag}
@@ -295,12 +335,13 @@ export default function DumbbellAnimation() {
               <h2 style={{
                 fontFamily: "var(--font-outfit), sans-serif",
                 fontSize: "clamp(24px, 4.5vw, 68px)", fontWeight: 900,
-                lineHeight: 1.05, color: "#0A0A0A",
+                lineHeight: 1.05,
+                color: darkTheme ? "#FFFFFF" : "#0A0A0A",
                 whiteSpace: "pre-line", marginBottom: "8px",
               }}>
                 {step.heading}
               </h2>
-              <p style={{ fontSize: "clamp(13px, 1.1vw, 16px)", color: "#666", lineHeight: 1.65 }}>
+              <p style={{ fontSize: "clamp(13px, 1.1vw, 16px)", color: darkTheme ? "#CBD5E1" : "#666", lineHeight: 1.65 }}>
                 {step.sub}
               </p>
             </div>
@@ -317,7 +358,21 @@ export default function DumbbellAnimation() {
           justifyContent: "center",
           zIndex: 1,
         }}>
-          <canvas ref={canvasRef} style={{ display: "block" }} />
+          <div
+            style={
+              darkTheme
+                ? {
+                    background: "#ffffff",
+                    borderRadius: "24px",
+                    padding: "12px 24px",
+                    border: "1px solid rgba(56,189,248,0.45)",
+                    boxShadow: "0 24px 70px rgba(0,0,0,0.7), 0 0 38px rgba(29,155,240,0.22)",
+                  }
+                : undefined
+            }
+          >
+            <canvas ref={canvasRef} style={{ display: "block" }} />
+          </div>
         </div>
       </div>
     </div>

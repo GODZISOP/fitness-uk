@@ -159,7 +159,7 @@ export default function ToolAccessGate({ toolName, toolSlug, onVerified, childre
       style={{
         maxWidth: "560px",
         margin: "0 auto",
-        borderTop: "5px solid #ffc928",
+        borderTop: "5px solid #1ea7ff",
       }}
     >
       <div
@@ -167,8 +167,9 @@ export default function ToolAccessGate({ toolName, toolSlug, onVerified, childre
           display: "inline-flex",
           alignItems: "center",
           gap: "0.45rem",
-          background: "#eaf2ff",
-          color: "#155eef",
+          background: "rgba(29, 155, 240, 0.16)",
+          color: "#38bdf8",
+          border: "1px solid rgba(56, 189, 248, 0.35)",
           padding: "0.38rem 0.85rem",
           borderRadius: "999px",
           fontSize: "0.76rem",
@@ -187,7 +188,7 @@ export default function ToolAccessGate({ toolName, toolSlug, onVerified, childre
           fontFamily: "var(--font-outfit), sans-serif",
           fontSize: "1.55rem",
           fontWeight: 900,
-          color: "#071a2b",
+          color: "#ffffff",
           margin: "0 0 0.55rem",
         }}
       >
@@ -199,7 +200,7 @@ export default function ToolAccessGate({ toolName, toolSlug, onVerified, childre
       <p
         style={{
           fontSize: "0.94rem",
-          color: "#475467",
+          color: "#cbd5e1",
           lineHeight: 1.6,
           margin: "0 0 1.25rem",
         }}

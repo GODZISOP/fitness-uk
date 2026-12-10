@@ -2,7 +2,7 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import logoDarkBg from '../logo-dark-bg.png';
+import logoDarkBg from '../wfz-logo.png';
 
 export default function Footer() {
   return (

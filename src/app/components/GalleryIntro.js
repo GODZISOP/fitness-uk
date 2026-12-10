@@ -16,8 +16,8 @@ export default function GalleryIntro() {
         
         <div className="scroll-icon bounce-anim">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M7 10L12 15L17 10" stroke="var(--color-deep-navy)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-            <path d="M7 5L12 10L17 5" stroke="var(--color-deep-navy)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.5"/>
+            <path d="M7 10L12 15L17 10" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            <path d="M7 5L12 10L17 5" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.5"/>
           </svg>
         </div>
       </div>

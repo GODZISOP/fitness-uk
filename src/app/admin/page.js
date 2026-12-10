@@ -1982,7 +1982,7 @@ water 3 liters a day. workout is 5pm.`);
         <div className="admin-lock-card">
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '0.75rem' }}>
             <img
-              src="/logo-dark-bg.png"
+              src="/wfz-logo.png"
               alt="World Fitness Zone"
               style={{ height: '82px', width: 'auto', objectFit: 'contain' }}
             />
@@ -2063,7 +2063,7 @@ water 3 liters a day. workout is 5pm.`);
       <div className="admin-nav-bar">
         <div className="admin-brand-info" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
           <img
-            src="/logo.png"
+            src="/wfz-logo.png"
             alt="World Fitness Zone"
             style={{ height: '54px', width: 'auto', objectFit: 'contain', flexShrink: 0 }}
           />

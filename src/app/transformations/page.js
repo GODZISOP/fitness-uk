@@ -20,7 +20,7 @@ export default function TransformationsPage() {
   return (
     <>
       <Loader />
-      <Navbar isScrolled={isScrolled} theme="default" />
+      <Navbar isScrolled={isScrolled} theme="dark" />
       <div style={{ paddingTop: "80px" }}>
         <TransformationsSection />
       </div>

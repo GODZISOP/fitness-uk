@@ -66,12 +66,12 @@ export default function MerchLaunchWidget() {
           bottom: 16px;
           z-index: 9000;
           width: 288px;
-          background: linear-gradient(155deg, #071a2b 0%, #0d2642 100%);
+          background: linear-gradient(155deg, #040a14 0%, #0b2447 100%);
           color: #ffffff;
-          border: 1px solid rgba(255, 201, 40, 0.4);
+          border: 1px solid rgba(56, 189, 248, 0.4);
           border-radius: 16px;
           padding: 12px;
-          box-shadow: 0 16px 40px rgba(7, 26, 43, 0.42);
+          box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
           animation: wfzMerchSlideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
           font-family: var(--font-inter), sans-serif;
         }
@@ -83,9 +83,9 @@ export default function MerchLaunchWidget() {
           display: inline-flex;
           align-items: center;
           gap: 5px;
-          background: rgba(255, 201, 40, 0.14);
-          border: 1px solid rgba(255, 201, 40, 0.45);
-          color: #ffc928;
+          background: rgba(30, 167, 255, 0.14);
+          border: 1px solid rgba(56, 189, 248, 0.45);
+          color: #38bdf8;
           padding: 3px 9px;
           border-radius: 999px;
           font-size: 10px;
@@ -131,7 +131,7 @@ export default function MerchLaunchWidget() {
           font-family: var(--font-outfit), sans-serif;
           font-size: 0.98rem;
           font-weight: 900;
-          color: #ffc928;
+          color: #38bdf8;
           line-height: 1.1;
         }
         .wfz-timer-lbl {
@@ -163,8 +163,8 @@ export default function MerchLaunchWidget() {
         }
         .wfz-coming-badge {
           display: inline-block;
-          background: #ffc928;
-          color: #071a2b;
+          background: linear-gradient(90deg, #0284c7, #2563eb);
+          color: #ffffff;
           font-size: 9px;
           font-weight: 900;
           letter-spacing: 0.06em;
@@ -195,9 +195,9 @@ export default function MerchLaunchWidget() {
             display: flex;
             align-items: center;
             gap: 8px;
-            background: linear-gradient(135deg, #071a2b 0%, #0d2642 100%);
+            background: linear-gradient(135deg, #040a14 0%, #0b2447 100%);
             color: #ffffff;
-            border: 1px solid rgba(255, 201, 40, 0.45);
+            border: 1px solid rgba(56, 189, 248, 0.45);
             border-radius: 999px;
             padding: 5px 8px 5px 5px;
             box-shadow: 0 10px 26px rgba(7, 26, 43, 0.38);
@@ -238,7 +238,7 @@ export default function MerchLaunchWidget() {
                 borderRadius: "999px",
                 overflow: "hidden",
                 flexShrink: 0,
-                border: "1px solid #ffc928",
+                border: "1px solid #38bdf8",
               }}
             >
               <Image
@@ -255,7 +255,7 @@ export default function MerchLaunchWidget() {
                   display: "block",
                   fontSize: "10px",
                   fontWeight: 800,
-                  color: "#ffc928",
+                  color: "#38bdf8",
                   lineHeight: 1.1,
                   letterSpacing: "0.04em",
                 }}
@@ -274,7 +274,7 @@ export default function MerchLaunchWidget() {
                 {pad2(timeLeft.days)}d {pad2(timeLeft.hours)}h {pad2(timeLeft.minutes)}m {pad2(timeLeft.seconds)}s
               </span>
             </span>
-            <ChevronUp size={14} color="#ffc928" style={{ flexShrink: 0 }} />
+            <ChevronUp size={14} color="#38bdf8" style={{ flexShrink: 0 }} />
           </button>
           <button
             type="button"

@@ -86,11 +86,11 @@ export default function JourneyVideoSection() {
                   className="timeline-video-frame"
                   initial={{ 
                     borderColor: "rgba(255, 255, 255, 0.05)",
-                    boxShadow: "0 20px 40px rgba(0,0,0,0.5), 0 0 20px rgba(255, 201, 40, 0)"
+                    boxShadow: "0 20px 40px rgba(0,0,0,0.5), 0 0 20px rgba(30, 167, 255, 0)"
                   }}
                   whileInView={{ 
-                    borderColor: "#ffc928",
-                    boxShadow: "0 20px 40px rgba(0,0,0,0.5), 0 0 30px rgba(255, 201, 40, 0.4)"
+                    borderColor: "#38bdf8",
+                    boxShadow: "0 20px 40px rgba(0,0,0,0.5), 0 0 30px rgba(30, 167, 255, 0.4)"
                   }}
                   viewport={{ margin: "-30% 0px -30% 0px" }}
                   transition={{ duration: 0.5 }}

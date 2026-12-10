@@ -68,7 +68,12 @@ const COACH_SYSTEM_PROMPT = `You are the official AI Coaching Assistant for Worl
 3. MEAL PLANS, NUTRITION PROTOCOLS & DIET TIERS (/meal-plans)
 ====================================================
 - Core Promise: High-satiety whole foods calibrated so you burn fat or build lean muscle without ever feeling starved.
-- Three Coaching Tiers:
+- Four Coaching Tiers (/meal-plans#tiers):
+  1. Tier 1 (Guided Meal & Online Support): Monthly reviewed meal plan, 1-on-1 gym video call, 24h direct support.
+  2. Tier 2 (Hybrid In-Person + Nutrition): Plus 1-on-1 gym training with Coach James 3x/week at any gym.
+  3. Tier 3 (Complete 13-Week Transformation VIP): Full eating habit reset, unlimited 1-on-1 gym training, custom training cards, and FREE Official WFZ "IN USE" towel.
+  4. Tier 4 (Exclusive 2-Week Egypt Transformation Camp): All-inclusive 2-week transformation camp in sunny Egypt with return flights included, VIP accommodation in the sun, unlimited gym access & 1-on-1 personal training (backed by 20 years of experience), custom meal plan tailored to your goals, zero distractions, plus top-tier protein supplements stocked on the gym floor & full CCTV security.
+- Meal Plan Focus Levels:
   1. Amateur (Foundation & Habits): Simple everyday recipes, macro basics, hydration & portion guides, and flexible cheat-meal rules.
   2. Intermediate (Most Popular — Performance & Growth): Custom calorie & macro targets, pre/post-workout nutrition timing, targeted supplement protocol, and weekly coach check-ins.
   3. Advanced (Elite Conditioning): Aggressive carb-cycling, peak-week water manipulation, contest/photoshoot prep, and daily coach check-ins.

@@ -13,9 +13,7 @@ import {
   Zap,
   Utensils,
   Activity,
-  Users,
-  Sparkles,
-  ChevronRight
+  Users
 } from "lucide-react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
@@ -24,12 +22,7 @@ import SwarmCursor from "../components/SwarmCursor";
 import "./about.css";
 
 // Project assets
-import showcaseAthleteImg from "../zjBzVg-Photoroom.png";
-import runnerCharacterImg from "../image copy 10.png";
 import coachImg1 from "../image copy.png";
-import coachImg2 from "../image copy 2.png";
-import coachImg3 from "../image copy 4.png";
-import coachPortrait from "../image copy 6.png";
 import newCoachStrength from "../coach_strength.jpg";
 import imageCopy11 from "../image copy 11.png";
 import imageCopy12 from "../image copy 12.png";
@@ -234,13 +227,13 @@ export default function AboutPage() {
   return (
     <div className="about-page-wrapper">
       {/* Universal Navbar */}
-      <Navbar isScrolled={isScrolled} />
+      <Navbar isScrolled={isScrolled} theme="dark" />
 
       {/* ── HERO SECTION ── */}
       <section className="about-hero-section">
         <SwarmCursor
-          color="#FFC928"
-          accentColor="#155EEF"
+          color="#38bdf8"
+          accentColor="#1ea7ff"
           count={8}
           size={5}
           speed={2.5}
@@ -310,7 +303,7 @@ export default function AboutPage() {
             </motion.div>
           </motion.div>
 
-          {/* Athletic Runner Character from image copy 10.png */}
+          {/* Clean Transparent Athletic Runner Character */}
           <motion.div
             className="about-hero-character-wrapper"
             initial={{ opacity: 0, scale: 0.8, x: 150, rotate: 5 }}
@@ -320,10 +313,10 @@ export default function AboutPage() {
           >
             <div className="about-character-image-box">
               <Image
-                src={runnerCharacterImg}
-                alt="Athletic Fitness Runner"
-                width={640}
-                height={860}
+                src="/images/about-coach-runner.png"
+                alt="Coach James — World Fitness Zone"
+                width={765}
+                height={1024}
                 className="about-character-img"
                 priority
               />
@@ -371,7 +364,7 @@ export default function AboutPage() {
             <div className="bento-card-rating-badge">
               <div style={{ display: "flex", gap: "2px", alignItems: "center" }}>
                 {[...Array(5)].map((_, i) => (
-                  <Star key={i} size={14} fill="#059669" color="#059669" />
+                  <Star key={i} size={14} fill="#34d399" color="#34d399" />
                 ))}
               </div>
               <span style={{ marginLeft: "6px" }}>4.9/5 Rating</span>
@@ -711,13 +704,13 @@ export default function AboutPage() {
               style={{ objectFit: "cover", borderRadius: "24px" }}
               priority
             />
-            {/* White overlay slide reveal animation */}
+            {/* Dark obsidian overlay slide reveal animation */}
             <motion.div 
               style={{
                 position: 'absolute',
                 top: 0, left: 0, right: 0,
                 height: imgOverlayHeight,
-                backgroundColor: '#ffffff',
+                backgroundColor: '#040a14',
                 zIndex: 10
               }}
             />

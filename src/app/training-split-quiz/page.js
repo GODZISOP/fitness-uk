@@ -372,18 +372,18 @@ export default function TrainingSplitQuizPage() {
                   </span>
                 </div>
 
-                <div style={{ height: "8px", background: "#e2e8f0", borderRadius: "50px", overflow: "hidden", marginBottom: "1.75rem" }}>
+                <div style={{ height: "8px", background: "rgba(56, 189, 248, 0.16)", borderRadius: "50px", overflow: "hidden", marginBottom: "1.75rem" }}>
                   <div
                     style={{
                       width: `${((step + 1) / questions.length) * 100}%`,
                       height: "100%",
-                      background: "linear-gradient(90deg, #155eef, #ffc928)",
+                      background: "linear-gradient(90deg, #0284c7, #38bdf8)",
                       transition: "width 0.3s ease",
                     }}
                   />
                 </div>
 
-                <h2 style={{ fontFamily: "var(--font-outfit), sans-serif", fontSize: "1.45rem", fontWeight: 800, color: "#071a2b", marginBottom: "1.25rem" }}>
+                <h2 style={{ fontFamily: "var(--font-outfit), sans-serif", fontSize: "1.45rem", fontWeight: 800, color: "#ffffff", marginBottom: "1.25rem" }}>
                   {currentQ.question}
                 </h2>
 
@@ -396,7 +396,7 @@ export default function TrainingSplitQuizPage() {
                       onClick={() => handleSelectOption(opt.value)}
                     >
                       <span>{opt.label}</span>
-                      <ArrowRight size={17} color="#155eef" />
+                      <ArrowRight size={17} color="#38bdf8" />
                     </button>
                   ))}
                 </div>
@@ -409,7 +409,7 @@ export default function TrainingSplitQuizPage() {
                       marginTop: "1.25rem",
                       background: "transparent",
                       border: "none",
-                      color: "#64748b",
+                      color: "#94a3b8",
                       fontWeight: 700,
                       cursor: "pointer",
                     }}
@@ -429,8 +429,8 @@ export default function TrainingSplitQuizPage() {
                   </div>
                 )}
 
-                <div style={{ background: "#071a2b", color: "#ffffff", borderRadius: "18px", padding: "1.75rem", marginBottom: "1.75rem" }}>
-                  <div style={{ color: "#ffc928", fontSize: "0.78rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "0.45rem" }}>
+                <div style={{ background: "linear-gradient(135deg, #071324 0%, #0b2447 100%)", border: "1px solid rgba(56, 189, 248, 0.32)", color: "#ffffff", borderRadius: "18px", padding: "1.75rem", marginBottom: "1.75rem" }}>
+                  <div style={{ color: "#38bdf8", fontSize: "0.78rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "0.45rem" }}>
                     Your Recommended 12-Week Match ({quizMeta.weekKey})
                   </div>
                   <h2 style={{ fontFamily: "var(--font-outfit), sans-serif", fontSize: "1.65rem", fontWeight: 900, margin: "0 0 0.5rem" }}>
@@ -446,12 +446,12 @@ export default function TrainingSplitQuizPage() {
 
                 <div style={{ marginBottom: "1.5rem" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.4rem" }}>
-                    <Mail size={19} color="#155eef" />
+                    <Mail size={19} color="#38bdf8" />
                     <h3 style={{ fontFamily: "var(--font-outfit), sans-serif", fontSize: "1.25rem", fontWeight: 800, margin: 0 }}>
                       Receive Your Full Split Breakdown via Automatic Email
                     </h3>
                   </div>
-                  <p style={{ fontSize: "0.92rem", color: "#475467", margin: "0 0 1rem" }}>
+                  <p style={{ fontSize: "0.92rem", color: "#cbd5e1", margin: "0 0 1rem" }}>
                     Enter your name and email to get your custom weekly split summary sent straight to your inbox right now.
                   </p>
 
@@ -492,7 +492,7 @@ export default function TrainingSplitQuizPage() {
                   <button
                     type="button"
                     onClick={handleUnlockFreshSet}
-                    style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem", background: "transparent", border: "none", color: "#475467", fontWeight: 700, cursor: "pointer" }}
+                    style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem", background: "transparent", border: "none", color: "#93c5fd", fontWeight: 700, cursor: "pointer" }}
                   >
                     <RotateCcw size={15} /> Try Next Fresh Question Set
                   </button>

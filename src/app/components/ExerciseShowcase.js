@@ -73,8 +73,9 @@ function WatermarkOverlay({ subtle = false }) {
       <div style={{ display: "flex", justifyContent: "flex-start" }}>
         <span
           style={{
-            background: "rgba(7, 26, 43, 0.78)",
-            color: "#FFC928",
+            background: "rgba(4, 10, 20, 0.84)",
+            color: "#38bdf8",
+            border: "1px solid rgba(56, 189, 248, 0.35)",
             fontSize: "0.68rem",
             fontWeight: 800,
             letterSpacing: "1.4px",
@@ -115,13 +116,13 @@ export default function ExerciseShowcase({
 
   return (
     <>
-      <Navbar isScrolled={isScrolled} theme="default" />
+      <Navbar isScrolled={isScrolled} theme="dark" />
 
       <main
         style={{
           minHeight: "100vh",
-          backgroundColor: "var(--color-white)",
-          color: "var(--color-charcoal)",
+          backgroundColor: "#040a14",
+          color: "#f8fafc",
           paddingTop: "120px",
           paddingBottom: "90px",
           fontFamily: "var(--font-secondary)",
@@ -138,9 +139,9 @@ export default function ExerciseShowcase({
             <span
               style={{
                 display: "inline-block",
-                background: "rgba(21, 94, 239, 0.08)",
-                color: "var(--color-primary)",
-                border: "1px solid rgba(21, 94, 239, 0.2)",
+                background: "rgba(30, 167, 255, 0.14)",
+                color: "#38bdf8",
+                border: "1px solid rgba(56, 189, 248, 0.3)",
                 padding: "0.4rem 1.1rem",
                 borderRadius: "50px",
                 fontSize: "0.85rem",
@@ -161,11 +162,11 @@ export default function ExerciseShowcase({
                 lineHeight: 1.1,
                 marginBottom: "1.25rem",
                 textTransform: "uppercase",
-                color: "var(--color-deep-navy)",
+                color: "#ffffff",
               }}
             >
               {titleLead}{" "}
-              <span style={{ WebkitTextStroke: "1.5px var(--color-deep-navy)", color: "transparent" }}>
+              <span style={{ WebkitTextStroke: "1.5px #38bdf8", color: "transparent" }}>
                 {titleOutline}
               </span>
             </h1>
@@ -174,7 +175,7 @@ export default function ExerciseShowcase({
               style={{
                 maxWidth: "680px",
                 margin: "0 auto 2rem",
-                color: "#475467",
+                color: "#cbd5e1",
                 fontSize: "1.1rem",
                 lineHeight: 1.65,
               }}
@@ -186,10 +187,10 @@ export default function ExerciseShowcase({
             <div
               style={{
                 display: "inline-flex",
-                background: "#f1f5f9",
+                background: "rgba(11, 28, 54, 0.85)",
                 padding: "0.35rem",
                 borderRadius: "50px",
-                border: "1px solid #e2e8f0",
+                border: "1px solid rgba(56, 189, 248, 0.22)",
                 gap: "0.35rem",
               }}
             >
@@ -202,8 +203,8 @@ export default function ExerciseShowcase({
                   fontWeight: 700,
                   textDecoration: "none",
                   transition: "all 0.25s ease",
-                  backgroundColor: audience === "men" ? "var(--color-deep-navy)" : "transparent",
-                  color: audience === "men" ? "#ffffff" : "#475467",
+                  background: audience === "men" ? "linear-gradient(90deg, #0284c7, #2563eb)" : "transparent",
+                  color: audience === "men" ? "#ffffff" : "#94a3b8",
                 }}
               >
                 For Men
@@ -217,8 +218,8 @@ export default function ExerciseShowcase({
                   fontWeight: 700,
                   textDecoration: "none",
                   transition: "all 0.25s ease",
-                  backgroundColor: audience === "women" ? "var(--color-deep-navy)" : "transparent",
-                  color: audience === "women" ? "#ffffff" : "#475467",
+                  background: audience === "women" ? "linear-gradient(90deg, #0284c7, #2563eb)" : "transparent",
+                  color: audience === "women" ? "#ffffff" : "#94a3b8",
                 }}
               >
                 For Women
@@ -244,14 +245,14 @@ export default function ExerciseShowcase({
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.1 * index }}
                   style={{
-                    backgroundColor: "#ffffff",
+                    backgroundColor: "#081426",
                     borderRadius: "24px",
                     border: isLocked
-                      ? "1.5px solid rgba(255, 201, 40, 0.55)"
-                      : "1px solid #e2e8f0",
+                      ? "1.5px solid rgba(56, 189, 248, 0.5)"
+                      : "1px solid rgba(56, 189, 248, 0.2)",
                     boxShadow: isLocked
-                      ? "0 16px 40px rgba(7, 26, 43, 0.1)"
-                      : "0 14px 36px rgba(7, 26, 43, 0.06)",
+                      ? "0 16px 40px rgba(30, 167, 255, 0.16)"
+                      : "0 14px 36px rgba(0, 0, 0, 0.4)",
                     overflow: "hidden",
                     display: "flex",
                     flexDirection: "column",
@@ -277,9 +278,9 @@ export default function ExerciseShowcase({
                     }
                     style={{
                       position: "relative",
-                      background: "#f8fafc",
+                      background: "#050e1c",
                       cursor: isLocked ? "default" : "zoom-in",
-                      borderBottom: "1px solid #e2e8f0",
+                      borderBottom: "1px solid rgba(56, 189, 248, 0.16)",
                       overflow: "hidden",
                       minHeight: "360px",
                       display: "flex",
@@ -329,9 +330,9 @@ export default function ExerciseShowcase({
                             width: "56px",
                             height: "56px",
                             borderRadius: "50%",
-                            background: "rgba(255, 201, 40, 0.2)",
-                            border: "1.5px solid #FFC928",
-                            color: "#FFC928",
+                            background: "rgba(30, 167, 255, 0.2)",
+                            border: "1.5px solid #38bdf8",
+                            color: "#38bdf8",
                             display: "flex",
                             alignItems: "center",
                             justifyContent: "center",
@@ -347,7 +348,7 @@ export default function ExerciseShowcase({
                             fontWeight: 800,
                             letterSpacing: "1.5px",
                             textTransform: "uppercase",
-                            color: "#FFC928",
+                            color: "#38bdf8",
                             marginBottom: "0.5rem",
                           }}
                         >
@@ -387,15 +388,15 @@ export default function ExerciseShowcase({
                             alignItems: "center",
                             justifyContent: "center",
                             gap: "0.45rem",
-                            backgroundColor: "var(--color-action-yellow)",
-                            color: "#071a2b",
+                            background: "linear-gradient(90deg, #0284c7, #2563eb)",
+                            color: "#ffffff",
                             fontWeight: 800,
                             fontSize: "0.86rem",
                             padding: "0.85rem 1.5rem",
                             borderRadius: "50px",
                             textDecoration: "none",
                             textTransform: "uppercase",
-                            boxShadow: "0 10px 24px rgba(255, 201, 40, 0.3)",
+                            boxShadow: "0 10px 24px rgba(30, 167, 255, 0.32)",
                           }}
                         >
                           GET PERSONALISED ACCESS &rarr;
@@ -450,17 +451,15 @@ export default function ExerciseShowcase({
                           fontWeight: 800,
                           letterSpacing: "1px",
                           textTransform: "uppercase",
-                          color: isLocked ? "#92400e" : "var(--color-primary)",
-                          background: isLocked
-                            ? "rgba(255, 201, 40, 0.22)"
-                            : "rgba(21, 94, 239, 0.08)",
+                          color: "#38bdf8",
+                          background: "rgba(30, 167, 255, 0.15)",
                           padding: "0.3rem 0.8rem",
                           borderRadius: "50px",
                         }}
                       >
                         {isLocked ? `🔒 ${guide.badge}` : guide.badge}
                       </span>
-                      <span style={{ fontSize: "0.85rem", fontWeight: 600, color: "#64748b" }}>
+                      <span style={{ fontSize: "0.85rem", fontWeight: 600, color: "#94a3b8" }}>
                         {guide.level}
                       </span>
                     </div>
@@ -470,7 +469,7 @@ export default function ExerciseShowcase({
                         fontFamily: "var(--font-primary)",
                         fontSize: "1.55rem",
                         fontWeight: 800,
-                        color: "var(--color-deep-navy)",
+                        color: "#ffffff",
                         marginBottom: "0.5rem",
                       }}
                     >
@@ -479,7 +478,7 @@ export default function ExerciseShowcase({
 
                     <p
                       style={{
-                        color: "#475467",
+                        color: "#cbd5e1",
                         fontSize: "0.95rem",
                         lineHeight: 1.6,
                         marginBottom: "1.1rem",
@@ -505,16 +504,16 @@ export default function ExerciseShowcase({
                             alignItems: "center",
                             gap: "0.55rem",
                             fontSize: "0.92rem",
-                            color: "var(--color-deep-navy)",
+                            color: "#e2e8f0",
                             fontWeight: 500,
                           }}
                         >
                           {isLocked ? (
-                            <Lock size={16} style={{ color: "#d97706", flexShrink: 0 }} />
+                            <Lock size={16} style={{ color: "#38bdf8", flexShrink: 0 }} />
                           ) : (
                             <CheckCircle2
                               size={17}
-                              style={{ color: "var(--color-primary)", flexShrink: 0 }}
+                              style={{ color: "#38bdf8", flexShrink: 0 }}
                             />
                           )}
                           <span>{item}</span>
@@ -531,7 +530,7 @@ export default function ExerciseShowcase({
                           marginTop: "auto",
                           display: "block",
                           textAlign: "center",
-                          backgroundColor: "var(--color-deep-navy)",
+                          background: "linear-gradient(90deg, #0284c7, #2563eb)",
                           color: "#ffffff",
                           padding: "0.9rem 1.2rem",
                           borderRadius: "50px",
@@ -540,6 +539,7 @@ export default function ExerciseShowcase({
                           textDecoration: "none",
                           textTransform: "uppercase",
                           letterSpacing: "0.5px",
+                          boxShadow: "0 10px 24px rgba(30, 167, 255, 0.32)",
                         }}
                       >
                         Get Personalised Access + Extra Training &rarr;
@@ -562,7 +562,7 @@ export default function ExerciseShowcase({
             <div style={{ textAlign: "center", marginBottom: "2.5rem" }}>
               <span
                 style={{
-                  color: "var(--color-primary)",
+                  color: "#38bdf8",
                   fontSize: "0.85rem",
                   fontWeight: 800,
                   letterSpacing: "1.5px",
@@ -578,7 +578,7 @@ export default function ExerciseShowcase({
                   fontFamily: "var(--font-primary)",
                   fontSize: "clamp(1.8rem, 3.5vw, 2.75rem)",
                   fontWeight: 800,
-                  color: "var(--color-deep-navy)",
+                  color: "#ffffff",
                   textTransform: "uppercase",
                 }}
               >
@@ -599,8 +599,8 @@ export default function ExerciseShowcase({
                   <div
                     key={benefit.title}
                     style={{
-                      background: "#f8fafc",
-                      border: "1px solid #e2e8f0",
+                      background: "#081426",
+                      border: "1px solid rgba(56, 189, 248, 0.2)",
                       borderRadius: "20px",
                       padding: "1.75rem",
                     }}
@@ -610,8 +610,8 @@ export default function ExerciseShowcase({
                         width: "44px",
                         height: "44px",
                         borderRadius: "12px",
-                        background: "rgba(255, 201, 40, 0.18)",
-                        color: "var(--color-deep-navy)",
+                        background: "rgba(30, 167, 255, 0.14)",
+                        color: "#38bdf8",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
@@ -625,13 +625,13 @@ export default function ExerciseShowcase({
                         fontFamily: "var(--font-primary)",
                         fontSize: "1.15rem",
                         fontWeight: 700,
-                        color: "var(--color-deep-navy)",
+                        color: "#ffffff",
                         marginBottom: "0.5rem",
                       }}
                     >
                       {benefit.title}
                     </h3>
-                    <p style={{ color: "#475467", fontSize: "0.93rem", lineHeight: 1.6, margin: 0 }}>
+                    <p style={{ color: "#cbd5e1", fontSize: "0.93rem", lineHeight: 1.6, margin: 0 }}>
                       {benefit.description}
                     </p>
                   </div>
@@ -648,19 +648,20 @@ export default function ExerciseShowcase({
             transition={{ duration: 0.55 }}
             style={{
               textAlign: "center",
-              background: "linear-gradient(135deg, #071a2b 0%, #0f2942 100%)",
+              background: "linear-gradient(135deg, #071324 0%, #0b2447 100%)",
+              border: "1px solid rgba(56, 189, 248, 0.28)",
               color: "#ffffff",
               borderRadius: "24px",
               padding: "3.75rem 2rem",
-              boxShadow: "0 20px 50px rgba(7, 26, 43, 0.16)",
+              boxShadow: "0 20px 50px rgba(0, 0, 0, 0.45)",
             }}
           >
             <span
               style={{
                 display: "inline-block",
-                background: "rgba(255, 201, 40, 0.16)",
-                color: "var(--color-action-yellow)",
-                border: "1px solid rgba(255, 201, 40, 0.35)",
+                background: "rgba(30, 167, 255, 0.14)",
+                color: "#38bdf8",
+                border: "1px solid rgba(56, 189, 248, 0.35)",
                 padding: "0.35rem 1rem",
                 borderRadius: "50px",
                 fontSize: "0.8rem",
@@ -683,7 +684,7 @@ export default function ExerciseShowcase({
               }}
             >
               {ctaTitle}{" "}
-              <span style={{ color: "var(--color-action-yellow)" }}>{ctaHighlight}</span>
+              <span style={{ color: "#38bdf8" }}>{ctaHighlight}</span>
             </h2>
 
             <p
@@ -707,15 +708,15 @@ export default function ExerciseShowcase({
                   display: "inline-flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  backgroundColor: "var(--color-action-yellow)",
-                  color: "#071a2b",
+                  background: "linear-gradient(90deg, #0284c7, #2563eb)",
+                  color: "#ffffff",
                   fontWeight: 800,
                   padding: "1rem 2.3rem",
                   borderRadius: "50px",
                   textDecoration: "none",
                   fontSize: "1rem",
                   letterSpacing: "0.5px",
-                  boxShadow: "0 10px 24px rgba(255, 201, 40, 0.25)",
+                  boxShadow: "0 10px 24px rgba(30, 167, 255, 0.32)",
                 }}
               >
                 GET PERSONALISED ACCESS WITH EXTRA TRAINING &rarr;
@@ -757,7 +758,7 @@ export default function ExerciseShowcase({
               position: "fixed",
               inset: 0,
               zIndex: 10020,
-              background: "rgba(7, 26, 43, 0.88)",
+              background: "rgba(4, 10, 20, 0.92)",
               backdropFilter: "blur(6px)",
               display: "flex",
               alignItems: "center",
@@ -773,7 +774,8 @@ export default function ExerciseShowcase({
                 maxWidth: "760px",
                 width: "100%",
                 maxHeight: "90vh",
-                background: "#ffffff",
+                background: "#081426",
+                border: "1px solid rgba(56, 189, 248, 0.3)",
                 borderRadius: "20px",
                 padding: "1rem",
                 overflow: "auto",
@@ -791,7 +793,7 @@ export default function ExerciseShowcase({
                   height: "36px",
                   borderRadius: "50%",
                   border: "none",
-                  background: "var(--color-deep-navy)",
+                  background: "#0284c7",
                   color: "#ffffff",
                   display: "flex",
                   alignItems: "center",

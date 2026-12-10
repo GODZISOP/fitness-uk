@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import { ClipboardCheck, CheckCircle2, X, ArrowRight, ShieldCheck, Send } from "lucide-react";
+import { ClipboardCheck, CheckCircle2, X, ArrowRight, ShieldCheck, Send, Plane } from "lucide-react";
 
 const mealTiers = [
   {
@@ -43,7 +43,7 @@ const mealTiers = [
       { meal: "Lunch", food: "Lean beef mince, wholewheat pasta, spinach" },
       { meal: "Dinner", food: "White fish, quinoa, and avocado salad" },
     ],
-    color: "#FFC928",
+    color: "#38bdf8",
     delay: 0.4,
     recommended: true,
   },
@@ -97,7 +97,7 @@ const COACHING_TIERS = [
   },
   {
     id: "tier3",
-    badge: "TIER 3 • MOST COMPREHENSIVE VIP",
+    badge: "TIER 3 • COMPLETE VIP RESET",
     title: "Complete 13-Week Transformation",
     subtitle: "Full Eating Habit Reset & Unlimited Coaching",
     features: [
@@ -109,6 +109,22 @@ const COACHING_TIERS = [
       'FREE Official WFZ "IN USE" gym towel',
     ],
     highlight: true,
+  },
+  {
+    id: "tier4",
+    badge: "TIER 4 • EXCLUSIVE EGYPT CAMP",
+    title: "2-Week Egypt Transformation Camp",
+    subtitle: "All-Inclusive • Mentally Unbreakable & Physically Elite",
+    features: [
+      "Return flights included",
+      "VIP accommodation in sunny Egypt",
+      "Unlimited gym access & 1-on-1 personal training (backed by 20 years of experience, knowledge & wisdom)",
+      "Custom meal plan tailored to your goals",
+      "Zero distractions — pure discipline & sunny outdoor/gym immersion",
+      "On-site top-tier protein supplements & full CCTV security on the gym floor",
+    ],
+    highlight: true,
+    isEgyptCamp: true,
   },
 ];
 
@@ -236,8 +252,8 @@ export default function MealPlansPage() {
         className="meal-plans-page"
         style={{
           minHeight: "100vh",
-          backgroundColor: "var(--color-white)",
-          color: "var(--color-charcoal)",
+          backgroundColor: "#040a14",
+          color: "#ffffff",
           paddingTop: "120px",
           paddingBottom: "80px",
           fontFamily: "var(--font-secondary)",
@@ -254,7 +270,7 @@ export default function MealPlansPage() {
           >
             <span
               style={{
-                color: "var(--color-action-yellow)",
+                color: "#38bdf8",
                 fontSize: "1rem",
                 fontWeight: "600",
                 letterSpacing: "2px",
@@ -273,11 +289,12 @@ export default function MealPlansPage() {
                 lineHeight: "1.1",
                 marginBottom: "1.5rem",
                 textTransform: "uppercase",
+                color: "#ffffff",
               }}
             >
-              Nutrition <span style={{ WebkitTextStroke: "1px var(--color-charcoal)", color: "transparent" }}>Protocols</span>
+              Nutrition <span style={{ color: "#1ea7ff" }}>Protocols</span>
             </h1>
-            <p style={{ maxWidth: "620px", margin: "0 auto 2rem", color: "#475467", fontSize: "1.125rem", lineHeight: "1.6" }}>
+            <p style={{ maxWidth: "620px", margin: "0 auto 2rem", color: "#cbd5e1", fontSize: "1.125rem", lineHeight: "1.6" }}>
               You can&apos;t out-train a bad diet. Choose the nutrition protocol that matches your current experience level and transformation goals.
             </p>
 
@@ -288,15 +305,15 @@ export default function MealPlansPage() {
                 display: "inline-flex",
                 alignItems: "center",
                 gap: "0.6rem",
-                backgroundColor: "#071a2b",
-                color: "#ffc928",
-                border: "2px solid #ffc928",
+                background: "linear-gradient(90deg, #0284c7, #2563eb)",
+                color: "#ffffff",
+                border: "1px solid rgba(125, 211, 252, 0.48)",
                 fontWeight: 800,
                 padding: "0.95rem 1.85rem",
                 borderRadius: "50px",
                 fontSize: "1rem",
                 cursor: "pointer",
-                boxShadow: "0 12px 26px rgba(7, 26, 43, 0.16)",
+                boxShadow: "0 12px 28px rgba(29, 155, 240, 0.35)",
               }}
             >
               <ClipboardCheck size={19} />
@@ -314,9 +331,9 @@ export default function MealPlansPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: tier.delay, ease: "easeOut" }}
                 style={{
-                  backgroundColor: "#ffffff",
-                  border: `1px solid ${tier.recommended ? "var(--color-action-yellow)" : "#eaecf0"}`,
-                  boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)",
+                  background: "linear-gradient(180deg, rgba(11, 26, 51, 0.94), rgba(5, 11, 22, 0.98))",
+                  border: `1px solid ${tier.recommended ? "#1ea7ff" : "rgba(56, 189, 248, 0.28)"}`,
+                  boxShadow: "0 16px 40px rgba(0, 0, 0, 0.45)",
                   borderRadius: "16px",
                   padding: "2.5rem 2rem",
                   position: "relative",
@@ -333,8 +350,8 @@ export default function MealPlansPage() {
                       position: "absolute",
                       top: "1rem",
                       right: "1rem",
-                      backgroundColor: "var(--color-action-yellow)",
-                      color: "#000",
+                      backgroundColor: "#1ea7ff",
+                      color: "#ffffff",
                       fontSize: "0.75rem",
                       fontWeight: "700",
                       padding: "0.25rem 0.75rem",
@@ -349,17 +366,17 @@ export default function MealPlansPage() {
                 <h2 style={{ fontSize: "2rem", fontFamily: "var(--font-primary)", fontWeight: "800", marginBottom: "0.5rem", color: tier.color, textTransform: "uppercase" }}>
                   {tier.title}
                 </h2>
-                <h3 style={{ fontSize: "1.125rem", color: "var(--color-deep-navy)", fontWeight: "600", marginBottom: "1rem" }}>
+                <h3 style={{ fontSize: "1.125rem", color: "#ffffff", fontWeight: "600", marginBottom: "1rem" }}>
                   {tier.subtitle}
                 </h3>
 
-                <p style={{ color: "#475467", fontSize: "0.95rem", lineHeight: "1.6", marginBottom: "2rem", flexGrow: 1 }}>
+                <p style={{ color: "#cbd5e1", fontSize: "0.95rem", lineHeight: "1.6", marginBottom: "2rem", flexGrow: 1 }}>
                   {tier.description}
                 </p>
 
                 <ul style={{ listStyle: "none", padding: 0, margin: 0, marginBottom: "2.5rem" }}>
                   {tier.features.map((feature, fIdx) => (
-                    <li key={fIdx} style={{ display: "flex", alignItems: "flex-start", gap: "0.75rem", marginBottom: "0.75rem", fontSize: "0.95rem", color: "#475467" }}>
+                    <li key={fIdx} style={{ display: "flex", alignItems: "flex-start", gap: "0.75rem", marginBottom: "0.75rem", fontSize: "0.95rem", color: "#e2e8f0" }}>
                       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={tier.color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: "2px" }}>
                         <polyline points="20 6 9 17 4 12"></polyline>
                       </svg>
@@ -368,15 +385,15 @@ export default function MealPlansPage() {
                   ))}
                 </ul>
 
-                <div style={{ backgroundColor: "#f9fafb", borderRadius: "12px", padding: "1.25rem", marginBottom: "2rem", border: "1px solid #eaecf0" }}>
-                  <h4 style={{ fontSize: "0.85rem", textTransform: "uppercase", fontWeight: "700", color: "var(--color-charcoal)", marginBottom: "1rem", letterSpacing: "1px" }}>
+                <div style={{ backgroundColor: "rgba(4, 10, 20, 0.78)", borderRadius: "12px", padding: "1.25rem", marginBottom: "2rem", border: "1px solid rgba(56, 189, 248, 0.22)" }}>
+                  <h4 style={{ fontSize: "0.85rem", textTransform: "uppercase", fontWeight: "700", color: "#ffffff", marginBottom: "1rem", letterSpacing: "1px" }}>
                     Example Daily Plan
                   </h4>
                   <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
                     {tier.examplePlan.map((plan, pIdx) => (
-                      <li key={pIdx} style={{ marginBottom: "0.75rem", borderBottom: pIdx !== tier.examplePlan.length - 1 ? "1px solid #eaecf0" : "none", paddingBottom: pIdx !== tier.examplePlan.length - 1 ? "0.75rem" : "0" }}>
+                      <li key={pIdx} style={{ marginBottom: "0.75rem", borderBottom: pIdx !== tier.examplePlan.length - 1 ? "1px solid rgba(56, 189, 248, 0.16)" : "none", paddingBottom: pIdx !== tier.examplePlan.length - 1 ? "0.75rem" : "0" }}>
                         <div style={{ fontSize: "0.8rem", color: tier.color, fontWeight: "700", marginBottom: "0.25rem" }}>{plan.meal}</div>
-                        <div style={{ fontSize: "0.9rem", color: "#475467", lineHeight: "1.4" }}>{plan.food}</div>
+                        <div style={{ fontSize: "0.9rem", color: "#cbd5e1", lineHeight: "1.4" }}>{plan.food}</div>
                       </li>
                     ))}
                   </ul>
@@ -389,17 +406,17 @@ export default function MealPlansPage() {
                   style={{
                     display: "block",
                     textAlign: "center",
-                    backgroundColor: tier.recommended ? "var(--color-action-yellow)" : "#ffffff",
-                    color: tier.recommended ? "#000" : "var(--color-charcoal)",
-                    border: tier.recommended ? "none" : "1px solid #d0d5dd",
+                    background: tier.recommended ? "linear-gradient(90deg, #0284c7, #2563eb)" : "rgba(29, 155, 240, 0.14)",
+                    color: "#ffffff",
+                    border: tier.recommended ? "none" : "1px solid rgba(56, 189, 248, 0.4)",
                     padding: "1rem",
                     borderRadius: "50px",
-                    fontWeight: "600",
+                    fontWeight: "700",
                     textDecoration: "none",
                     textTransform: "uppercase",
                     fontSize: "0.9rem",
                     transition: "all 0.3s ease",
-                    boxShadow: tier.recommended ? "0 4px 6px -1px rgba(255, 201, 40, 0.3)" : "0 1px 2px rgba(0,0,0,0.05)",
+                    boxShadow: tier.recommended ? "0 8px 22px rgba(29, 155, 240, 0.38)" : "none",
                   }}
                 >
                   GET PERSONALISED ACCESS
@@ -408,18 +425,44 @@ export default function MealPlansPage() {
             ))}
           </div>
 
-          {/* 13-WEEK TRANSFORMATION COACHING TIERS */}
-          <section style={{ marginBottom: "5rem" }}>
+          {/* 13-WEEK & EGYPT CAMP COACHING TIERS */}
+          <section id="tiers" style={{ marginBottom: "5rem" }}>
             <div style={{ textAlign: "center", marginBottom: "2.5rem" }}>
-              <span style={{ color: "#155eef", fontSize: "0.85rem", fontWeight: 800, letterSpacing: "1.5px", textTransform: "uppercase", display: "block", marginBottom: "0.5rem" }}>
-                13-Week Transformation &bull; 20+ Years Experience
+              <span style={{ color: "#38bdf8", fontSize: "0.85rem", fontWeight: 800, letterSpacing: "1.5px", textTransform: "uppercase", display: "block", marginBottom: "0.5rem" }}>
+                13-Week Transformation &amp; Tier 4 Egypt Camp &bull; 20+ Years Experience
               </span>
-              <h2 style={{ fontFamily: "var(--font-primary)", fontSize: "clamp(1.9rem, 3.8vw, 2.8rem)", fontWeight: 800, color: "#071a2b", margin: "0 0 0.75rem", textTransform: "uppercase" }}>
-                There Are 3 Coaching Tiers
+              <h2 style={{ fontFamily: "var(--font-primary)", fontSize: "clamp(1.9rem, 3.8vw, 2.8rem)", fontWeight: 800, color: "#ffffff", margin: "0 0 0.75rem", textTransform: "uppercase" }}>
+                There Are 4 Coaching Tiers
               </h2>
-              <p style={{ maxWidth: "660px", margin: "0 auto 1.5rem", color: "#475467", fontSize: "1rem", lineHeight: 1.6 }}>
-                Not sure which tier fits your eating habits and schedule? Answer 4 quick questions to see what we recommend for you.
+              <p style={{ maxWidth: "680px", margin: "0 auto 1.25rem", color: "#cbd5e1", fontSize: "1rem", lineHeight: 1.6 }}>
+                Not sure which tier fits your eating habits and schedule? Answer 4 quick questions to see what we recommend for you, or apply for our all-inclusive Tier 4 Egypt Transformation Camp.
               </p>
+
+              {/* Facility Upgrade Highlight Strip */}
+              <div
+                style={{
+                  maxWidth: "820px",
+                  margin: "0 auto 1.5rem",
+                  background: "rgba(30, 167, 255, 0.1)",
+                  border: "1px solid rgba(56, 189, 248, 0.3)",
+                  borderRadius: "14px",
+                  padding: "0.8rem 1.2rem",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: "0.65rem",
+                  flexWrap: "wrap",
+                  fontSize: "0.88rem",
+                  color: "#e2e8f0",
+                  lineHeight: 1.5,
+                }}
+              >
+                <ShieldCheck size={18} color="#38bdf8" style={{ flexShrink: 0 }} />
+                <span>
+                  <strong style={{ color: "#38bdf8" }}>Facility Upgrade:</strong> Now stocking top-tier protein supplements right on the gym floor &amp; upgraded with full CCTV security so you can focus 100% on your grind.
+                </span>
+              </div>
+
               <button
                 type="button"
                 onClick={openQuestionnaire}
@@ -427,15 +470,15 @@ export default function MealPlansPage() {
                   display: "inline-flex",
                   alignItems: "center",
                   gap: "0.5rem",
-                  background: "#ffc928",
-                  color: "#071a2b",
-                  border: "none",
+                  background: "linear-gradient(90deg, #0284c7, #2563eb)",
+                  color: "#ffffff",
+                  border: "1px solid rgba(125, 211, 252, 0.45)",
                   borderRadius: "999px",
                   padding: "0.8rem 1.5rem",
                   fontWeight: 800,
                   fontSize: "0.94rem",
                   cursor: "pointer",
-                  boxShadow: "0 8px 20px rgba(255, 201, 40, 0.25)",
+                  boxShadow: "0 8px 24px rgba(29, 155, 240, 0.32)",
                 }}
               >
                 <ClipboardCheck size={17} />
@@ -443,27 +486,47 @@ export default function MealPlansPage() {
               </button>
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))", gap: "1.5rem" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(255px, 1fr))", gap: "1.35rem" }}>
               {COACHING_TIERS.map((tier) => (
                 <div
                   key={tier.id}
                   style={{
-                    background: tier.highlight ? "linear-gradient(160deg, #071a2b 0%, #0d2b4e 100%)" : "#ffffff",
-                    color: tier.highlight ? "#ffffff" : "#071a2b",
-                    border: tier.highlight ? "2px solid #ffc928" : "1px solid #e2e8f0",
+                    background: tier.isEgyptCamp
+                      ? "linear-gradient(155deg, #05162f 0%, #0b2d5e 60%, #061329 100%)"
+                      : tier.highlight
+                      ? "linear-gradient(160deg, #071936 0%, #0d2b5c 100%)"
+                      : "linear-gradient(180deg, rgba(11, 26, 51, 0.9), rgba(5, 11, 22, 0.98))",
+                    color: "#ffffff",
+                    border: tier.isEgyptCamp
+                      ? "2px solid #38bdf8"
+                      : tier.highlight
+                      ? "2px solid #1ea7ff"
+                      : "1px solid rgba(56, 189, 248, 0.28)",
                     borderRadius: "18px",
-                    padding: "2rem 1.65rem",
+                    padding: "1.85rem 1.5rem",
                     display: "flex",
                     flexDirection: "column",
-                    boxShadow: tier.highlight ? "0 18px 40px rgba(7, 26, 43, 0.2)" : "0 8px 24px rgba(0,0,0,0.04)",
+                    boxShadow: tier.isEgyptCamp
+                      ? "0 20px 52px rgba(30, 167, 255, 0.32)"
+                      : tier.highlight
+                      ? "0 18px 46px rgba(29, 155, 240, 0.24)"
+                      : "0 12px 30px rgba(0, 0, 0, 0.45)",
                   }}
                 >
                   <span
                     style={{
                       alignSelf: "flex-start",
-                      background: tier.highlight ? "#ffc928" : "#eaf2ff",
-                      color: tier.highlight ? "#071a2b" : "#155eef",
-                      fontSize: "0.74rem",
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: "5px",
+                      background: tier.isEgyptCamp
+                        ? "linear-gradient(90deg, #0284c7, #38bdf8)"
+                        : tier.highlight
+                        ? "#1ea7ff"
+                        : "rgba(29, 155, 240, 0.16)",
+                      color: tier.highlight ? "#ffffff" : "#38bdf8",
+                      border: "1px solid rgba(56, 189, 248, 0.35)",
+                      fontSize: "0.72rem",
                       fontWeight: 900,
                       letterSpacing: "0.06em",
                       padding: "0.3rem 0.75rem",
@@ -471,42 +534,50 @@ export default function MealPlansPage() {
                       marginBottom: "0.85rem",
                     }}
                   >
+                    {tier.isEgyptCamp && <Plane size={12} />}
                     {tier.badge}
                   </span>
 
-                  <h3 style={{ fontFamily: "var(--font-primary)", fontSize: "1.4rem", fontWeight: 800, margin: "0 0 0.25rem" }}>
+                  <h3 style={{ fontFamily: "var(--font-primary)", fontSize: "1.35rem", fontWeight: 800, margin: "0 0 0.25rem", color: "#ffffff" }}>
                     {tier.title}
                   </h3>
-                  <p style={{ margin: "0 0 1.25rem", fontSize: "0.9rem", color: tier.highlight ? "#cbd5e1" : "#64748b", fontWeight: 600 }}>
+                  <p style={{ margin: "0 0 1.25rem", fontSize: "0.88rem", color: "#93c5fd", fontWeight: 600 }}>
                     {tier.subtitle}
                   </p>
 
-                  <ul style={{ listStyle: "none", padding: 0, margin: "0 0 1.75rem", flexGrow: 1, display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+                  <ul style={{ listStyle: "none", padding: 0, margin: "0 0 1.75rem", flexGrow: 1, display: "flex", flexDirection: "column", gap: "0.7rem" }}>
                     {tier.features.map((f, fIdx) => (
-                      <li key={fIdx} style={{ display: "flex", alignItems: "flex-start", gap: "0.55rem", fontSize: "0.92rem", lineHeight: 1.5, color: tier.highlight ? "#f1f5f9" : "#334155" }}>
-                        <CheckCircle2 size={17} color={tier.highlight ? "#ffc928" : "#155eef"} style={{ flexShrink: 0, marginTop: "3px" }} />
+                      <li key={fIdx} style={{ display: "flex", alignItems: "flex-start", gap: "0.55rem", fontSize: "0.9rem", lineHeight: 1.5, color: "#cbd5e1" }}>
+                        <CheckCircle2 size={17} color="#38bdf8" style={{ flexShrink: 0, marginTop: "3px" }} />
                         <span>{f}</span>
                       </li>
                     ))}
                   </ul>
 
                   <a
-                    href={`https://wa.me/447776899913?text=${encodeURIComponent(`Hi Coach James, I would like to enquire about ${tier.badge} (${tier.title}) for the 13-Week Transformation!`)}`}
+                    href={`https://wa.me/447776899913?text=${encodeURIComponent(
+                      tier.isEgyptCamp
+                        ? "Hi Coach James, I'm ready to commit and apply for Tier 4 — the All-Inclusive 2-Week Egypt Transformation Camp!"
+                        : `Hi Coach James, I would like to enquire about ${tier.badge} (${tier.title}) for the 13-Week Transformation!`
+                    )}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{
                       display: "block",
                       textAlign: "center",
-                      background: tier.highlight ? "#ffc928" : "#071a2b",
-                      color: tier.highlight ? "#071a2b" : "#ffffff",
+                      background: tier.highlight ? "linear-gradient(90deg, #0284c7, #2563eb)" : "rgba(29, 155, 240, 0.16)",
+                      color: "#ffffff",
+                      border: tier.highlight ? "none" : "1px solid rgba(56, 189, 248, 0.35)",
                       fontWeight: 800,
-                      padding: "0.9rem 1.2rem",
+                      padding: "0.9rem 1.15rem",
                       borderRadius: "12px",
                       textDecoration: "none",
-                      fontSize: "0.92rem",
+                      fontSize: "0.9rem",
                     }}
                   >
-                    Enquire About {tier.badge.split("•")[0].trim()} &rarr;
+                    {tier.isEgyptCamp
+                      ? "Apply for Tier 4 (Egypt Camp) →"
+                      : `Enquire About ${tier.badge.split("•")[0].trim()} →`}
                   </a>
                 </div>
               ))}
@@ -522,16 +593,16 @@ export default function MealPlansPage() {
             transition={{ duration: 0.6, delay: 0.2 }}
             style={{
               textAlign: "center",
-              backgroundColor: "rgba(255, 201, 40, 0.05)",
-              border: "1px solid rgba(255, 201, 40, 0.2)",
+              background: "linear-gradient(145deg, rgba(11, 26, 51, 0.92), rgba(5, 11, 22, 0.98))",
+              border: "1px solid rgba(56, 189, 248, 0.32)",
               borderRadius: "24px",
               padding: "4rem 2rem",
             }}
           >
-            <h2 style={{ fontSize: "clamp(2rem, 4vw, 3rem)", fontFamily: "var(--font-primary)", fontWeight: "800", marginBottom: "1rem", textTransform: "uppercase", color: "var(--color-deep-navy)" }}>
-              Ready to <span style={{ color: "var(--color-primary)" }}>Commit?</span>
+            <h2 style={{ fontSize: "clamp(2rem, 4vw, 3rem)", fontFamily: "var(--font-primary)", fontWeight: "800", marginBottom: "1rem", textTransform: "uppercase", color: "#ffffff" }}>
+              Ready to <span style={{ color: "#1ea7ff" }}>Commit?</span>
             </h2>
-            <p style={{ maxWidth: "660px", margin: "0 auto 2.5rem auto", color: "#475467", fontSize: "1.125rem", lineHeight: "1.6" }}>
+            <p style={{ maxWidth: "660px", margin: "0 auto 2.5rem auto", color: "#cbd5e1", fontSize: "1.125rem", lineHeight: "1.6" }}>
               Select your meal plan and pair it with our 13-week coaching program: Week 1 is preparation, followed by 12 weeks of momentum, hard work, and mental &amp; physical discipline.
             </p>
             <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "1rem" }}>
@@ -543,9 +614,9 @@ export default function MealPlansPage() {
                   alignItems: "center",
                   justifyContent: "center",
                   gap: "0.5rem",
-                  backgroundColor: "#071a2b",
-                  color: "#ffc928",
-                  border: "none",
+                  background: "rgba(29, 155, 240, 0.16)",
+                  color: "#38bdf8",
+                  border: "1px solid rgba(56, 189, 248, 0.45)",
                   fontWeight: "700",
                   padding: "1rem 2rem",
                   borderRadius: "50px",
@@ -564,14 +635,14 @@ export default function MealPlansPage() {
                   display: "inline-flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  backgroundColor: "var(--color-action-yellow)",
-                  color: "#000",
+                  background: "linear-gradient(90deg, #0284c7, #2563eb)",
+                  color: "#ffffff",
                   fontWeight: "700",
                   padding: "1rem 2.2rem",
                   borderRadius: "50px",
                   textDecoration: "none",
                   fontSize: "1.02rem",
-                  boxShadow: "0 10px 20px rgba(255, 201, 40, 0.2)",
+                  boxShadow: "0 10px 26px rgba(29, 155, 240, 0.35)",
                 }}
               >
                 GET PERSONALISED ACCESS &rarr;
@@ -611,12 +682,14 @@ export default function MealPlansPage() {
                 maxWidth: "560px",
                 maxHeight: "90svh",
                 overflowY: "auto",
-                background: "#ffffff",
+                background: "#071324",
+                color: "#ffffff",
+                border: "1px solid rgba(56, 189, 248, 0.35)",
                 borderRadius: "22px",
-                borderTop: "5px solid #ffc928",
+                borderTop: "5px solid #1ea7ff",
                 padding: "2rem 1.75rem",
                 position: "relative",
-                boxShadow: "0 25px 60px rgba(7, 26, 43, 0.35)",
+                boxShadow: "0 25px 60px rgba(0, 0, 0, 0.65)",
               }}
             >
               <button
@@ -630,9 +703,9 @@ export default function MealPlansPage() {
                   width: "34px",
                   height: "34px",
                   borderRadius: "50%",
-                  border: "none",
-                  background: "#f1f5f9",
-                  color: "#071a2b",
+                  border: "1px solid rgba(56, 189, 248, 0.3)",
+                  background: "rgba(15, 34, 66, 0.85)",
+                  color: "#ffffff",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -644,21 +717,21 @@ export default function MealPlansPage() {
 
               {!showResult ? (
                 <div>
-                  <div style={{ fontSize: "0.76rem", fontWeight: 800, color: "#155eef", letterSpacing: "0.06em", textTransform: "uppercase", marginBottom: "0.5rem" }}>
+                  <div style={{ fontSize: "0.76rem", fontWeight: 800, color: "#38bdf8", letterSpacing: "0.06em", textTransform: "uppercase", marginBottom: "0.5rem" }}>
                     Question {step + 1} of {TIER_QUESTIONNAIRE.length} &bull; Tier Assessment
                   </div>
-                  <div style={{ height: "6px", background: "#e2e8f0", borderRadius: "999px", overflow: "hidden", marginBottom: "1.25rem" }}>
+                  <div style={{ height: "6px", background: "rgba(255,255,255,0.12)", borderRadius: "999px", overflow: "hidden", marginBottom: "1.25rem" }}>
                     <div
                       style={{
                         height: "100%",
                         width: `${((step + 1) / TIER_QUESTIONNAIRE.length) * 100}%`,
-                        background: "#155eef",
+                        background: "#1ea7ff",
                         transition: "width 0.3s ease",
                       }}
                     />
                   </div>
 
-                  <h3 style={{ fontFamily: "var(--font-primary)", fontSize: "1.35rem", fontWeight: 800, color: "#071a2b", margin: "0 0 1.15rem", lineHeight: 1.3 }}>
+                  <h3 style={{ fontFamily: "var(--font-primary)", fontSize: "1.35rem", fontWeight: 800, color: "#ffffff", margin: "0 0 1.15rem", lineHeight: 1.3 }}>
                     {TIER_QUESTIONNAIRE[step].question}
                   </h3>
 
@@ -672,9 +745,9 @@ export default function MealPlansPage() {
                           textAlign: "left",
                           padding: "0.95rem 1.1rem",
                           borderRadius: "12px",
-                          border: "1px solid #cbd5e1",
-                          background: "#f8fafc",
-                          color: "#071a2b",
+                          border: "1px solid rgba(56, 189, 248, 0.3)",
+                          background: "rgba(11, 26, 51, 0.85)",
+                          color: "#ffffff",
                           fontWeight: 600,
                           fontSize: "0.94rem",
                           cursor: "pointer",
@@ -685,7 +758,7 @@ export default function MealPlansPage() {
                         }}
                       >
                         <span>{opt}</span>
-                        <ArrowRight size={16} color="#155eef" style={{ flexShrink: 0 }} />
+                        <ArrowRight size={16} color="#38bdf8" style={{ flexShrink: 0 }} />
                       </button>
                     ))}
                   </div>
@@ -697,8 +770,8 @@ export default function MealPlansPage() {
                       display: "inline-flex",
                       alignItems: "center",
                       gap: "0.4rem",
-                      background: "#ffc928",
-                      color: "#071a2b",
+                      background: "#1ea7ff",
+                      color: "#ffffff",
                       padding: "0.35rem 0.85rem",
                       borderRadius: "999px",
                       fontSize: "0.74rem",
@@ -711,19 +784,19 @@ export default function MealPlansPage() {
                     <span>RECOMMENDED FOR YOU: TIER 3 (MOST COMPREHENSIVE VIP)</span>
                   </div>
 
-                  <h3 style={{ fontFamily: "var(--font-primary)", fontSize: "1.5rem", fontWeight: 900, color: "#071a2b", margin: "0 0 0.65rem" }}>
+                  <h3 style={{ fontFamily: "var(--font-primary)", fontSize: "1.5rem", fontWeight: 900, color: "#ffffff", margin: "0 0 0.65rem" }}>
                     Your Best Match: Tier 3 — 13-Week VIP Transformation
                   </h3>
 
                   <div
                     style={{
-                      background: "#fffbeb",
-                      borderLeft: "4px solid #ffc928",
+                      background: "rgba(29, 155, 240, 0.14)",
+                      borderLeft: "4px solid #1ea7ff",
                       padding: "0.95rem 1rem",
                       borderRadius: "10px",
                       marginBottom: "1rem",
                       fontSize: "0.92rem",
-                      color: "#78350f",
+                      color: "#e0f2fe",
                       lineHeight: 1.55,
                     }}
                   >
@@ -731,17 +804,17 @@ export default function MealPlansPage() {
                     <strong>your eating habits need to be completely reset</strong> in order for you to reach your goal within 13 weeks—with full meal accountability, unlimited 1-on-1 gym coaching, and 24-hour support.
                   </div>
 
-                  <ul style={{ listStyle: "none", padding: 0, margin: "0 0 1.15rem", display: "flex", flexDirection: "column", gap: "0.45rem", fontSize: "0.86rem", color: "#334155" }}>
+                  <ul style={{ listStyle: "none", padding: 0, margin: "0 0 1.15rem", display: "flex", flexDirection: "column", gap: "0.45rem", fontSize: "0.86rem", color: "#cbd5e1" }}>
                     {COACHING_TIERS[2].features.map((feat, i) => (
                       <li key={i} style={{ display: "flex", alignItems: "flex-start", gap: "0.45rem" }}>
-                        <CheckCircle2 size={15} color="#155eef" style={{ flexShrink: 0, marginTop: "2px" }} />
+                        <CheckCircle2 size={15} color="#38bdf8" style={{ flexShrink: 0, marginTop: "2px" }} />
                         <span>{feat}</span>
                       </li>
                     ))}
                   </ul>
 
                   {status.type === "success" ? (
-                    <div style={{ background: "#f0fdf4", border: "1px solid #86efac", borderRadius: "12px", padding: "1rem", color: "#166534", fontWeight: 600, fontSize: "0.9rem" }}>
+                    <div style={{ background: "rgba(16, 185, 129, 0.16)", border: "1px solid rgba(52, 211, 153, 0.45)", borderRadius: "12px", padding: "1rem", color: "#a7f3d0", fontWeight: 600, fontSize: "0.9rem" }}>
                       <CheckCircle2 size={16} style={{ verticalAlign: "middle", marginRight: "6px" }} />
                       {status.text}
                     </div>
@@ -753,7 +826,7 @@ export default function MealPlansPage() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         required
-                        style={{ padding: "0.75rem 0.9rem", borderRadius: "10px", border: "1px solid #cbd5e1", fontSize: "0.92rem" }}
+                        style={{ padding: "0.75rem 0.9rem", borderRadius: "10px", border: "1px solid rgba(56, 189, 248, 0.32)", background: "rgba(11, 26, 51, 0.9)", color: "#ffffff", fontSize: "0.92rem" }}
                       />
                       <input
                         type="email"
@@ -761,17 +834,17 @@ export default function MealPlansPage() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         required
-                        style={{ padding: "0.75rem 0.9rem", borderRadius: "10px", border: "1px solid #cbd5e1", fontSize: "0.92rem" }}
+                        style={{ padding: "0.75rem 0.9rem", borderRadius: "10px", border: "1px solid rgba(56, 189, 248, 0.32)", background: "rgba(11, 26, 51, 0.9)", color: "#ffffff", fontSize: "0.92rem" }}
                       />
                       <input
                         type="tel"
                         placeholder="WhatsApp / Phone Number (Optional)"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        style={{ padding: "0.75rem 0.9rem", borderRadius: "10px", border: "1px solid #cbd5e1", fontSize: "0.92rem" }}
+                        style={{ padding: "0.75rem 0.9rem", borderRadius: "10px", border: "1px solid rgba(56, 189, 248, 0.32)", background: "rgba(11, 26, 51, 0.9)", color: "#ffffff", fontSize: "0.92rem" }}
                       />
                       {status.type === "error" && (
-                        <p style={{ margin: 0, color: "#dc2626", fontSize: "0.84rem", fontWeight: 600 }}>{status.text}</p>
+                        <p style={{ margin: 0, color: "#f87171", fontSize: "0.84rem", fontWeight: 600 }}>{status.text}</p>
                       )}
                       <button
                         type="submit"
@@ -781,8 +854,8 @@ export default function MealPlansPage() {
                           alignItems: "center",
                           justifyContent: "center",
                           gap: "0.5rem",
-                          background: "#ffc928",
-                          color: "#071a2b",
+                          background: "linear-gradient(90deg, #0284c7, #2563eb)",
+                          color: "#ffffff",
                           border: "none",
                           borderRadius: "12px",
                           padding: "0.85rem 1.2rem",
@@ -802,7 +875,7 @@ export default function MealPlansPage() {
                       href="https://wa.me/447776899913?text=Hi%20Coach%20James%2C%20I%20took%20the%20Meal%20Plan%20Questionnaire%20and%20got%20recommended%20Tier%203!"
                       target="_blank"
                       rel="noopener noreferrer"
-                      style={{ color: "#155eef", fontWeight: 700, fontSize: "0.86rem", textDecoration: "underline" }}
+                      style={{ color: "#38bdf8", fontWeight: 700, fontSize: "0.86rem", textDecoration: "underline" }}
                     >
                       Or Message Coach James Directly on WhatsApp &rarr;
                     </a>

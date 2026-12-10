@@ -48,7 +48,7 @@ export default function Loader() {
             
             <div className="loader-logo-wrapper">
               <img 
-                src="/logo-compressed.webp" 
+                src="/wfz-logo.webp" 
                 alt="World Fitness Zone" 
                 style={{ objectFit: "contain", height: "135px", width: "135px" }}
               />

@@ -314,7 +314,7 @@ export default function BlueprintPage() {
               </p>
             </div>
 
-            <p style={{ textAlign: "center", fontWeight: 700, fontSize: "1.05rem", color: "#071a2b", marginBottom: "0.5rem" }}>
+            <p style={{ textAlign: "center", fontWeight: 700, fontSize: "1.05rem", color: "#ffffff", marginBottom: "0.5rem" }}>
               And yet, despite all that effort:
             </p>
 
@@ -322,7 +322,7 @@ export default function BlueprintPage() {
               {PROBLEM_POINTS.map((point, idx) => (
                 <div key={idx} className="bp-problem-card">
                   <AlertCircle size={22} color="#ef4444" style={{ flexShrink: 0, marginTop: "2px" }} />
-                  <p style={{ margin: 0, fontSize: "0.98rem", lineHeight: 1.6, color: "#172033", fontWeight: 500 }}>
+                  <p style={{ margin: 0, fontSize: "0.98rem", lineHeight: 1.6, color: "#e2e8f0", fontWeight: 500 }}>
                     {point}
                   </p>
                 </div>
@@ -330,7 +330,7 @@ export default function BlueprintPage() {
             </div>
 
             <div className="bp-truth-box">
-              <h3 style={{ fontFamily: "var(--font-outfit), sans-serif", fontSize: "1.4rem", fontWeight: 800, color: "#ffc928", marginBottom: "0.65rem" }}>
+              <h3 style={{ fontFamily: "var(--font-outfit), sans-serif", fontSize: "1.4rem", fontWeight: 800, color: "#38bdf8", marginBottom: "0.65rem" }}>
                 Here is the truth nobody tells women over 40:
               </h3>
               <p style={{ margin: 0, fontSize: "1.05rem", lineHeight: 1.7, color: "rgba(255,255,255,0.92)" }}>
@@ -352,7 +352,7 @@ export default function BlueprintPage() {
             </div>
 
             <div className="bp-quote-banner">
-              <div style={{ fontFamily: "var(--font-outfit), sans-serif", fontSize: "clamp(1.45rem, 2.8vw, 2.1rem)", fontWeight: 900, color: "#ffc928", marginBottom: "0.85rem" }}>
+              <div style={{ fontFamily: "var(--font-outfit), sans-serif", fontSize: "clamp(1.45rem, 2.8vw, 2.1rem)", fontWeight: 900, color: "#38bdf8", marginBottom: "0.85rem" }}>
                 &ldquo;20 Years. No Shortcuts. Just Evolution.&rdquo;
               </div>
               <p style={{ margin: 0, fontSize: "1.02rem", lineHeight: 1.7, color: "rgba(255,255,255,0.9)" }}>
@@ -377,14 +377,14 @@ export default function BlueprintPage() {
               {ROADMAP_PHASES.map((item, idx) => (
                 <div key={idx} className="bp-card">
                   <span className="bp-phase-badge">{item.phase}</span>
-                  <h3 style={{ fontFamily: "var(--font-outfit), sans-serif", fontSize: "1.3rem", fontWeight: 800, color: "#071a2b", lineHeight: 1.25 }}>
+                  <h3 style={{ fontFamily: "var(--font-outfit), sans-serif", fontSize: "1.3rem", fontWeight: 800, color: "#ffffff", lineHeight: 1.25 }}>
                     {item.title}
                   </h3>
                   <div style={{ fontSize: "0.94rem", lineHeight: 1.6, color: "#334155" }}>
                     <strong style={{ color: "#155eef" }}>The Focus:</strong> {item.focus}
                   </div>
                   <div style={{ fontSize: "0.94rem", lineHeight: 1.6, color: "#334155" }}>
-                    <strong style={{ color: "#071a2b" }}>What Happens:</strong> {item.outcome}
+                    <strong style={{ color: "#38bdf8" }}>What Happens:</strong> {item.outcome}
                   </div>
                 </div>
               ))}
@@ -409,14 +409,14 @@ export default function BlueprintPage() {
                 return (
                   <div key={idx} className="bp-card">
                     <div style={{ display: "flex", alignItems: "center", gap: "0.85rem" }}>
-                      <div style={{ width: "44px", height: "44px", borderRadius: "12px", background: "#eaf2ff", color: "#155eef", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                      <div style={{ width: "44px", height: "44px", borderRadius: "12px", background: "rgba(29, 155, 240, 0.18)", border: "1px solid rgba(56, 189, 248, 0.35)", color: "#38bdf8", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                         <Icon size={22} />
                       </div>
-                      <h3 style={{ fontFamily: "var(--font-outfit), sans-serif", fontSize: "1.12rem", fontWeight: 800, color: "#071a2b", margin: 0, lineHeight: 1.3 }}>
+                      <h3 style={{ fontFamily: "var(--font-outfit), sans-serif", fontSize: "1.12rem", fontWeight: 800, color: "#ffffff", margin: 0, lineHeight: 1.3 }}>
                         {feat.title}
                       </h3>
                     </div>
-                    <ul style={{ margin: "0.4rem 0 0", paddingLeft: "1.1rem", display: "flex", flexDirection: "column", gap: "0.45rem", color: "#475467", fontSize: "0.95rem", lineHeight: 1.6 }}>
+                    <ul style={{ margin: "0.4rem 0 0", paddingLeft: "1.1rem", display: "flex", flexDirection: "column", gap: "0.45rem", color: "#cbd5e1", fontSize: "0.95rem", lineHeight: 1.6 }}>
                       {feat.bullets.map((b, bIdx) => (
                         <li key={bIdx}>{b}</li>
                       ))}
@@ -460,7 +460,7 @@ export default function BlueprintPage() {
                 <div style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem", fontSize: "0.75rem", fontWeight: 800, textTransform: "uppercase", color: "#b45309", marginBottom: "0.3rem" }}>
                   <Gift size={14} /> Optional Order Bump Add-On (Preview)
                 </div>
-                <div style={{ fontFamily: "var(--font-outfit), sans-serif", fontSize: "1.12rem", fontWeight: 800, color: "#071a2b", marginBottom: "0.35rem" }}>
+                <div style={{ fontFamily: "var(--font-outfit), sans-serif", fontSize: "1.12rem", fontWeight: 800, color: "#38bdf8", marginBottom: "0.35rem" }}>
                   YES! Add the Official World Fitness Zone Double-Sided &ldquo;IN USE&rdquo; Microfiber Gym Towel for just £17.99 (Save £7 off retail)
                 </div>
                 <p style={{ margin: 0, fontSize: "0.93rem", lineHeight: 1.55, color: "#475569" }}>
@@ -484,22 +484,22 @@ export default function BlueprintPage() {
               </div>
 
               <div className="bp-grid-2" style={{ marginBottom: "1.75rem" }}>
-                <div style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "14px", padding: "1.15rem" }}>
-                  <strong style={{ color: "#071a2b" }}>3 sessions with a local gym PT:</strong>
-                  <p style={{ margin: "0.35rem 0 0", color: "#475467", fontSize: "0.94rem" }}>
+                <div style={{ background: "rgba(7, 19, 36, 0.8)", border: "1px solid rgba(56, 189, 248, 0.25)", borderRadius: "14px", padding: "1.15rem" }}>
+                  <strong style={{ color: "#ffffff" }}>3 sessions with a local gym PT:</strong>
+                  <p style={{ margin: "0.35rem 0 0", color: "#cbd5e1", fontSize: "0.94rem" }}>
                     £180–£240 (and once the hour is over, you&apos;re on your own).
                   </p>
                 </div>
-                <div style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "14px", padding: "1.15rem" }}>
-                  <strong style={{ color: "#071a2b" }}>12 weeks of random classes or fad apps:</strong>
-                  <p style={{ margin: "0.35rem 0 0", color: "#475467", fontSize: "0.94rem" }}>
+                <div style={{ background: "rgba(7, 19, 36, 0.8)", border: "1px solid rgba(56, 189, 248, 0.25)", borderRadius: "14px", padding: "1.15rem" }}>
+                  <strong style={{ color: "#ffffff" }}>12 weeks of random classes or fad apps:</strong>
+                  <p style={{ margin: "0.35rem 0 0", color: "#cbd5e1", fontSize: "0.94rem" }}>
                     £250+ with zero customization for your joints or age.
                   </p>
                 </div>
               </div>
 
-              <div style={{ textAlign: "center", padding: "1.5rem", background: "#eaf2ff", borderRadius: "18px" }}>
-                <div style={{ fontFamily: "var(--font-outfit), sans-serif", fontSize: "clamp(1.6rem, 3vw, 2.2rem)", fontWeight: 900, color: "#071a2b", marginBottom: "0.5rem" }}>
+              <div style={{ textAlign: "center", padding: "1.5rem", background: "rgba(29, 155, 240, 0.14)", border: "1px solid rgba(56, 189, 248, 0.35)", borderRadius: "18px" }}>
+                <div style={{ fontFamily: "var(--font-outfit), sans-serif", fontSize: "clamp(1.6rem, 3vw, 2.2rem)", fontWeight: 900, color: "#ffffff", marginBottom: "0.5rem" }}>
                   One-Time Investment: £299
                 </div>
                 {includeTowelBump && (
@@ -550,7 +550,7 @@ export default function BlueprintPage() {
                     onClick={() => setOpenFaq(isOpen ? -1 : idx)}
                   >
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1rem" }}>
-                      <strong style={{ fontSize: "1.02rem", color: "#071a2b" }}>{item.q}</strong>
+                      <strong style={{ fontSize: "1.02rem", color: "#ffffff" }}>{item.q}</strong>
                       <ChevronDown
                         size={18}
                         style={{
@@ -561,7 +561,7 @@ export default function BlueprintPage() {
                       />
                     </div>
                     {isOpen && (
-                      <p style={{ margin: "0.85rem 0 0", fontSize: "0.95rem", lineHeight: 1.65, color: "#475467" }}>
+                      <p style={{ margin: "0.85rem 0 0", fontSize: "0.95rem", lineHeight: 1.65, color: "#cbd5e1" }}>
                         {item.a}
                       </p>
                     )}
@@ -598,11 +598,11 @@ export default function BlueprintPage() {
             <h3 style={{ fontFamily: "var(--font-outfit), sans-serif", fontSize: "1.5rem", fontWeight: 900, marginBottom: "0.5rem" }}>
               Reserve Your 12-Week Blueprint Spot
             </h3>
-            <p style={{ fontSize: "0.92rem", color: "#475467", lineHeight: 1.55, marginBottom: "1.25rem" }}>
+            <p style={{ fontSize: "0.92rem", color: "#cbd5e1", lineHeight: 1.55, marginBottom: "1.25rem" }}>
               Enter your details below to lock in your spot &amp; bonuses. Online one-time checkout is coming soon — we&apos;ll email your confirmation immediately.
             </p>
 
-            <div style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "14px", padding: "0.95rem 1.1rem", marginBottom: "1.15rem", fontSize: "0.9rem" }}>
+            <div style={{ background: "rgba(11, 26, 51, 0.85)", border: "1px solid rgba(56, 189, 248, 0.28)", borderRadius: "14px", padding: "0.95rem 1.1rem", marginBottom: "1.15rem", fontSize: "0.9rem", color: "#ffffff" }}>
               <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "0.35rem" }}>
                 <span>Plan Option:</span>
                 <strong>£299 One-Time</strong>

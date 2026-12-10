@@ -5,8 +5,8 @@
    ========================================================= */
 
 .about-page-wrapper {
-  background-color: #FFFFFF;
-  color: var(--color-charcoal);
+  background-color: #040a14;
+  color: #f8fafc;
   min-height: 100vh;
   font-family: var(--font-inter), sans-serif;
   position: relative;
@@ -24,26 +24,26 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(8, 20, 38, 0.88);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(7, 26, 43, 0.12);
-  color: var(--color-deep-navy);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: #ffffff;
   padding: 0.55rem 1.1rem;
   border-radius: 50px;
   font-size: 0.88rem;
   font-weight: 700;
   text-decoration: none;
   transition: all 0.25s ease;
-  box-shadow: 0 4px 14px rgba(7, 26, 43, 0.08);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
 .about-back-btn:hover {
-  background: var(--color-primary);
+  background: #0284c7;
   color: #FFFFFF;
-  border-color: var(--color-primary);
+  border-color: #38bdf8;
   transform: translateX(-3px);
-  box-shadow: 0 6px 18px rgba(21, 94, 239, 0.25);
+  box-shadow: 0 8px 22px rgba(30, 167, 255, 0.35);
 }
 
 .about-back-btn svg {
@@ -64,7 +64,8 @@
   flex-direction: column;
   justify-content: space-between;
   padding: 120px 5% 50px;
-  background-color: #FFFFFF;
+  background: radial-gradient(circle at 72% 38%, rgba(30, 167, 255, 0.18) 0%, rgba(4, 10, 20, 0) 52%),
+    linear-gradient(180deg, #040a14 0%, #071324 100%);
   overflow: hidden;
 }
 
@@ -88,11 +89,12 @@
 }
 
 .about-hero-tag {
-  display: inline-flex;
+  display: inline-flex !important;
   align-items: center;
   gap: 0.5rem;
-  background-color: var(--color-soft-blue);
-  color: var(--color-primary);
+  background-color: rgba(30, 167, 255, 0.14) !important;
+  border: 1px solid rgba(56, 189, 248, 0.35) !important;
+  color: #38bdf8 !important;
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -105,7 +107,8 @@
 .about-hero-tag-dot {
   width: 8px;
   height: 8px;
-  background-color: var(--color-primary);
+  background-color: #38bdf8 !important;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
   border-radius: 50%;
 }
 
@@ -115,17 +118,19 @@
   font-weight: 900;
   line-height: 1.05;
   letter-spacing: -0.03em;
-  color: var(--color-deep-navy);
+  color: #ffffff !important;
   margin-bottom: 2rem;
   text-transform: none;
 }
 
 .about-hero-title .title-line {
   display: block;
+  color: #ffffff !important;
 }
 
 .about-hero-title .highlight-line {
-  color: var(--color-primary);
+  color: #1ea7ff !important;
+  text-shadow: 0 0 28px rgba(30, 167, 255, 0.35);
 }
 
 .about-hero-actions {
@@ -135,28 +140,28 @@
   flex-wrap: wrap;
 }
 
-/* Primary Yellow Action Button */
+/* Primary Electric Blue Action Button */
 .about-btn-yellow {
-  display: inline-flex;
+  display: inline-flex !important;
   align-items: center;
   gap: 0.75rem;
-  background-color: var(--color-action-yellow);
-  color: var(--color-deep-navy);
+  background: linear-gradient(90deg, #0284c7, #2563eb) !important;
+  color: #ffffff !important;
   font-weight: 800;
   font-size: 1rem;
   padding: 0.9rem 1.8rem;
   border-radius: 50px;
-  border: none;
+  border: none !important;
   cursor: pointer;
   text-decoration: none;
   transition: all 0.25s ease;
-  box-shadow: 0 8px 20px rgba(255, 201, 40, 0.35);
+  box-shadow: 0 10px 28px rgba(30, 167, 255, 0.36) !important;
 }
 
 .about-btn-yellow:hover {
-  background-color: #ffd64f;
+  background: linear-gradient(90deg, #0ea5e9, #1d4ed8) !important;
   transform: translateY(-2px);
-  box-shadow: 0 12px 25px rgba(255, 201, 40, 0.45);
+  box-shadow: 0 14px 32px rgba(30, 167, 255, 0.48) !important;
 }
 
 .about-btn-icon-circle {
@@ -165,8 +170,8 @@
   justify-content: center;
   width: 28px;
   height: 28px;
-  background-color: var(--color-deep-navy);
-  color: var(--color-action-yellow);
+  background-color: rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
   border-radius: 50%;
   font-size: 0.85rem;
   font-weight: 800;
@@ -177,14 +182,14 @@
   transform: rotate(45deg);
 }
 
-/* Secondary Soft Blue Button */
+/* Secondary Glass Blue Button */
 .about-btn-soft {
-  display: inline-flex;
+  display: inline-flex !important;
   align-items: center;
   gap: 0.6rem;
-  background-color: var(--color-soft-blue);
-  border: 1px solid rgba(21, 94, 239, 0.2);
-  color: var(--color-primary);
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(56, 189, 248, 0.35) !important;
+  color: #e2e8f0 !important;
   font-weight: 700;
   font-size: 1rem;
   padding: 0.9rem 1.8rem;
@@ -195,10 +200,11 @@
 }
 
 .about-btn-soft:hover {
-  background-color: var(--color-primary);
-  color: #FFFFFF;
+  background-color: rgba(30, 167, 255, 0.22) !important;
+  border-color: #38bdf8 !important;
+  color: #FFFFFF !important;
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(21, 94, 239, 0.25);
+  box-shadow: 0 8px 22px rgba(30, 167, 255, 0.28) !important;
 }
 
 /* Character Presentation (image copy 10.png) */
@@ -226,6 +232,7 @@
   max-width: 620px;
   height: auto;
   object-fit: contain;
+  filter: drop-shadow(0 18px 42px rgba(30, 167, 255, 0.32));
   transition: transform 0.4s ease;
 }
 
@@ -236,7 +243,7 @@
 .about-character-shadow {
   width: 60%;
   height: 18px;
-  background: radial-gradient(ellipse at center, rgba(7, 26, 43, 0.16) 0%, transparent 70%);
+  background: radial-gradient(ellipse at center, rgba(30, 167, 255, 0.32) 0%, transparent 70%);
   border-radius: 50%;
   margin-top: -12px;
 }
@@ -254,24 +261,25 @@
   width: 100%;
 }
 
-/* ── CARD 1: White Satisfied Clients Card ── */
+/* ── CARD 1: Dark Obsidian Satisfied Clients Card ── */
 .bento-card-light {
-  background: #FFFFFF;
-  color: var(--color-deep-navy);
+  background: linear-gradient(160deg, rgba(11, 28, 54, 0.92), rgba(5, 13, 26, 0.96));
+  color: #ffffff;
   border-radius: 24px;
   padding: 1.6rem 1.8rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: 0 10px 30px rgba(7, 26, 43, 0.08);
-  border: 1px solid rgba(7, 26, 43, 0.08);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
   position: relative;
 }
 
 .bento-card-light:hover {
   transform: translateY(-4px);
-  box-shadow: 0 16px 36px rgba(7, 26, 43, 0.12);
+  box-shadow: 0 18px 40px rgba(30, 167, 255, 0.2);
+  border-color: rgba(56, 189, 248, 0.45);
 }
 
 .bento-card-light-header {
@@ -290,11 +298,11 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 3px solid #FFFFFF;
+  border: 3px solid #0b1c36;
   margin-left: -12px;
   object-fit: cover;
-  background-color: var(--color-soft-blue);
-  box-shadow: 0 2px 8px rgba(7, 26, 43, 0.12);
+  background-color: #0b1c36;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
 }
 
 .stacked-avatar:first-child {
@@ -306,13 +314,13 @@
   font-size: 1.35rem;
   font-weight: 900;
   line-height: 1.1;
-  color: var(--color-deep-navy);
+  color: #ffffff;
 }
 
 .bento-clients-subtitle {
   font-size: 0.78rem;
   font-weight: 600;
-  color: #6B7280;
+  color: #94a3b8;
   text-transform: lowercase;
   letter-spacing: 0.02em;
 }
@@ -320,7 +328,7 @@
 .bento-card-light-body {
   font-size: 0.85rem;
   line-height: 1.5;
-  color: #4B5563;
+  color: #cbd5e1;
   font-weight: 450;
 }
 
@@ -331,23 +339,25 @@
   margin-top: 0.75rem;
   font-size: 0.75rem;
   font-weight: 700;
-  color: #059669;
-  background: #ECFDF5;
-  padding: 0.25rem 0.6rem;
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  padding: 0.25rem 0.65rem;
   border-radius: 20px;
   width: fit-content;
 }
 
-/* ── CARD 2: Center Royal Blue / Deep Navy Carousel Card ── */
+/* ── CARD 2: Center Electric Blue Carousel Card ── */
 .bento-card-blue {
-  background: linear-gradient(135deg, var(--color-primary) 0%, #0d47a1 100%);
+  background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%);
   color: #FFFFFF;
   border-radius: 24px;
   padding: 1.6rem 1.8rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: 0 12px 30px rgba(21, 94, 239, 0.25);
+  box-shadow: 0 12px 30px rgba(30, 167, 255, 0.28);
+  border: 1px solid rgba(125, 211, 252, 0.32);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
   position: relative;
 }
@@ -416,20 +426,21 @@
   content: '';
   width: 6px;
   height: 6px;
-  background-color: var(--color-action-yellow);
+  background-color: #7dd3fc;
   border-radius: 50%;
 }
 
-/* ── CARD 3: Right Action Yellow Card ── */
+/* ── CARD 3: Right Electric Blue Glow Card ── */
 .bento-card-yellow {
-  background-color: var(--color-action-yellow);
-  color: var(--color-deep-navy);
+  background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+  color: #ffffff;
   border-radius: 24px;
   padding: 1.6rem 1.8rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: 0 12px 30px rgba(255, 201, 40, 0.3);
+  box-shadow: 0 12px 32px rgba(30, 167, 255, 0.32);
+  border: 1px solid rgba(125, 211, 252, 0.38);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
   position: relative;
   text-decoration: none;
@@ -438,7 +449,7 @@
 
 .bento-card-yellow:hover {
   transform: translateY(-4px) scale(1.02);
-  box-shadow: 0 16px 36px rgba(255, 201, 40, 0.45);
+  box-shadow: 0 18px 40px rgba(30, 167, 255, 0.45);
 }
 
 .bento-card-yellow-top {
@@ -450,8 +461,9 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background-color: var(--color-deep-navy);
-  color: var(--color-action-yellow);
+  background-color: rgba(4, 10, 20, 0.32);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -473,7 +485,7 @@
   font-size: 1.45rem;
   font-weight: 900;
   line-height: 1.15;
-  color: var(--color-deep-navy);
+  color: #ffffff;
   margin-bottom: 0.4rem;
 }
 
@@ -481,7 +493,7 @@
   font-size: 0.82rem;
   font-weight: 600;
   line-height: 1.4;
-  color: rgba(7, 26, 43, 0.85);
+  color: rgba(255, 255, 255, 0.88);
 }
 
 /* =========================================================
@@ -493,7 +505,7 @@
    ========================================================= */
 .strategic-impact-section {
   padding: 100px 5% 120px;
-  background-color: var(--color-deep-navy); /* Dark background matching the screenshot style */
+  background-color: #040a14;
   color: #FFFFFF;
   position: relative;
   z-index: 25;
@@ -517,8 +529,8 @@
   position: relative;
   border-radius: 12px;
   overflow: hidden;
-  background-color: #04101e;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background-color: #081426;
+  border: 1px solid rgba(56, 189, 248, 0.2);
   display: flex;
   flex-direction: column;
 }
@@ -554,21 +566,21 @@
   right: -15px;
   width: 220px;
   height: 140px;
-  background-color: var(--color-action-yellow);
+  background: linear-gradient(135deg, #0284c7, #2563eb);
   border-radius: 16px;
   z-index: 5;
   padding: 1.25rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: 0 15px 30px rgba(0,0,0,0.25);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+  border: 1px solid rgba(125, 211, 252, 0.35);
 }
 
 .strategic-yellow-block-icon {
   align-self: flex-end;
-  background: var(--color-deep-navy);
-  color: var(--color-action-yellow);
+  background: rgba(4, 10, 20, 0.45);
+  color: #ffffff;
   width: 36px;
   height: 36px;
   border-radius: 50%;
@@ -578,7 +590,7 @@
 }
 
 .strategic-yellow-block-text {
-  color: var(--color-deep-navy);
+  color: #ffffff;
   font-size: 0.9rem;
   font-weight: 700;
   line-height: 1.3;
@@ -597,7 +609,7 @@
 
 .strategic-card-num {
   font-family: var(--font-outfit), sans-serif;
-  color: var(--color-action-yellow);
+  color: #38bdf8;
   font-size: 1.1rem;
   font-weight: 800;
   margin-bottom: 0.5rem;
@@ -644,7 +656,7 @@
 .strategic-col-title {
   font-size: 0.85rem;
   font-weight: 700;
-  color: var(--color-action-yellow);
+  color: #38bdf8;
   letter-spacing: 0.1em;
   margin-bottom: 1.5rem;
   text-transform: uppercase;
@@ -698,14 +710,14 @@
 }
 
 .strategic-services-list li svg {
-  color: var(--color-primary);
+  color: #38bdf8;
 }
 
 .strategic-explore-link {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  color: var(--color-action-yellow);
+  color: #38bdf8;
   font-size: 0.85rem;
   font-weight: 700;
   text-decoration: none;
@@ -732,13 +744,13 @@
 }
 
 .text-yellow-highlight {
-  color: var(--color-action-yellow);
+  color: #1ea7ff;
 }
 
 .strategic-desc {
   font-size: 1.05rem;
   line-height: 1.7;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 /* Skills Col */
@@ -766,7 +778,7 @@
 
 .skill-bar-fill {
   height: 100%;
-  background: var(--color-action-yellow);
+  background: linear-gradient(90deg, #0284c7, #38bdf8);
   border-radius: 4px;
 }
 
@@ -775,7 +787,8 @@
    ========================================================= */
 .about-coaches-section {
   padding: 100px 5%;
-  background: #FFFFFF;
+  background: linear-gradient(180deg, #071324 0%, #040a14 100%);
+  color: #ffffff;
 }
 
 .single-coach-container {
@@ -793,7 +806,8 @@
   aspect-ratio: 4/5;
   border-radius: 24px;
   overflow: hidden;
-  box-shadow: 0 20px 40px rgba(7, 26, 43, 0.15);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
 }
 
 .single-coach-info {
@@ -802,9 +816,26 @@
   align-items: flex-start;
 }
 
+.about-section-subtitle {
+  color: #38bdf8;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  font-size: 0.82rem;
+  display: inline-block;
+  margin-bottom: 0.75rem;
+}
+
+.about-section-title {
+  color: #ffffff;
+  font-family: var(--font-outfit), sans-serif;
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  font-weight: 900;
+  margin-bottom: 0.75rem;
+}
+
 .single-coach-role {
   font-size: 1.15rem;
-  color: var(--color-primary);
+  color: #1ea7ff;
   font-weight: 700;
   margin-bottom: 1.5rem;
   text-transform: uppercase;
@@ -813,7 +844,7 @@
 
 .single-coach-bio {
   font-size: 1.1rem;
-  color: #4B5563;
+  color: #cbd5e1;
   line-height: 1.7;
 }
 
@@ -821,7 +852,7 @@
    SHOWCASE SECTION (Replacing CTA)
    ========================================================= */
 .about-showcase-section {
-  background-color: #0b1118; /* Very dark background */
+  background-color: #040a14;
   padding: 120px 5% 140px;
   color: #FFFFFF;
   position: relative;
@@ -918,7 +949,7 @@
   line-height: 0.75;
   margin: 0;
   letter-spacing: -0.06em;
-  background: linear-gradient(180deg, #FFFFFF 0%, #0b1118 85%);
+  background: linear-gradient(180deg, #FFFFFF 0%, #040a14 85%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -966,7 +997,7 @@
 
 .showcase-desc {
   font-size: 0.95rem;
-  color: rgba(255,255,255,0.4);
+  color: #cbd5e1;
   line-height: 1.7;
   max-width: 420px;
 }

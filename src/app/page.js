@@ -8,7 +8,6 @@ import GallerySection from "./components/GallerySection";
 import ProgramsSection from "./components/ProgramsSection";
 import EventsSection from "./components/EventsSection";
 import ProcessSection from "./components/ProcessSection";
-import DumbbellAnimation from "./components/DumbbellAnimation";
 import ContactSection from "./components/ContactSection";
 import Footer from "./components/Footer";
 import Loader from "./components/Loader";
@@ -43,18 +42,17 @@ export default function Home() {
   }, []);
 
   return (
-    <>
-    <Loader />
-    <Navbar isScrolled={isScrolled} />
-    <div id="home"><HeroSection /></div>
-    <DumbbellAnimation />
-    <div id="services"><EventsSection /></div>
-    <div id="about"><AboutSection /></div>
-    <div id="gallery"><GallerySection /></div>
-    <div id="process"><ProcessSection /></div>
-    <div id="programs"><ProgramsSection /></div>
-    <div id="contact"><ContactSection /></div>
-    <Footer />
-    </>
+    <div className="wfz-home-dark-page">
+      <Loader />
+      <Navbar isScrolled={isScrolled} theme="dark" />
+      <div id="home"><HeroSection /></div>
+      <div id="services"><EventsSection /></div>
+      <div id="about"><AboutSection /></div>
+      <div id="gallery"><GallerySection /></div>
+      <div id="process"><ProcessSection /></div>
+      <div id="programs"><ProgramsSection /></div>
+      <div id="contact"><ContactSection /></div>
+      <Footer />
+    </div>
   );
 }

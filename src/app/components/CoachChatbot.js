@@ -79,6 +79,7 @@ export default function CoachChatbot() {
 
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
+  const msgIdCounterRef = useRef(0);
 
   const persistClientMemory = (list) => {
     const cleanList = sanitizeFaqList(list);
@@ -104,7 +105,9 @@ export default function CoachChatbot() {
     } catch {
       // Ignore localStorage parse errors
     }
-    setFaqMemory(baseList);
+    const initTimer = setTimeout(() => {
+      setFaqMemory(baseList);
+    }, 0);
 
     let cancelled = false;
     fetch("/api/chat")
@@ -127,6 +130,7 @@ export default function CoachChatbot() {
 
     return () => {
       cancelled = true;
+      clearTimeout(initTimer);
     };
   }, []);
 
@@ -161,7 +165,7 @@ export default function CoachChatbot() {
 
     setErrorMsg("");
     const userMsg = {
-      id: `u-${Date.now()}`,
+      id: `u-${++msgIdCounterRef.current}`,
       role: "user",
       content: prompt,
     };
@@ -178,7 +182,7 @@ export default function CoachChatbot() {
       setMessages((prev) => [
         ...prev,
         {
-          id: `a-${Date.now()}`,
+          id: `a-${++msgIdCounterRef.current}`,
           role: "assistant",
           content: stripMarkdownFormatting(localMatch.item.answer),
         },
@@ -233,7 +237,7 @@ export default function CoachChatbot() {
       setMessages((prev) => [
         ...prev,
         {
-          id: `a-${Date.now()}`,
+          id: `a-${++msgIdCounterRef.current}`,
           role: "assistant",
           content: cleanReply,
         },
@@ -276,20 +280,20 @@ export default function CoachChatbot() {
           display: flex;
           align-items: center;
           gap: 10px;
-          background: linear-gradient(135deg, #071A2B 0%, #0F2D4A 100%);
+          background: linear-gradient(135deg, #040a14 0%, #0b2447 100%);
           color: #FFFFFF;
-          border: 2px solid rgba(255, 201, 40, 0.78);
+          border: 2px solid rgba(56, 189, 248, 0.7);
           border-radius: 999px;
           padding: 6px 16px 6px 6px;
           cursor: pointer;
-          box-shadow: 0 12px 32px rgba(7, 26, 43, 0.38), 0 0 0 4px rgba(21, 94, 239, 0.14);
+          box-shadow: 0 12px 32px rgba(4, 10, 20, 0.55), 0 0 0 4px rgba(30, 167, 255, 0.16);
           transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
         }
 
         .wfz-cb-launcher:hover {
           transform: translateY(-2px);
-          border-color: #FFC928;
-          box-shadow: 0 16px 38px rgba(7, 26, 43, 0.45), 0 0 0 5px rgba(255, 201, 40, 0.2);
+          border-color: #38bdf8;
+          box-shadow: 0 16px 38px rgba(4, 10, 20, 0.65), 0 0 0 5px rgba(56, 189, 248, 0.25);
         }
 
         .wfz-cb-launcher-avatar {
@@ -342,28 +346,29 @@ export default function CoachChatbot() {
         .wfz-cb-launcher-sub {
           font-size: 0.72rem;
           font-weight: 600;
-          color: #FFC928;
+          color: #38bdf8;
         }
 
         .wfz-cb-window {
           width: min(395px, calc(100vw - 24px));
           height: min(585px, calc(100dvh - 36px));
-          background: #FFFFFF;
+          background: #081426;
+          border: 1px solid rgba(56, 189, 248, 0.3);
           border-radius: 20px;
           overflow: hidden;
           display: flex;
           flex-direction: column;
-          box-shadow: 0 24px 60px rgba(7, 26, 43, 0.34), 0 0 0 1px rgba(7, 26, 43, 0.08);
+          box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
         }
 
         .wfz-cb-header {
-          background: linear-gradient(135deg, #071A2B 0%, #0D2944 100%);
+          background: linear-gradient(135deg, #040a14 0%, #0b2447 100%);
           color: #FFFFFF;
           padding: 14px 16px;
           display: flex;
           align-items: center;
           justify-content: space-between;
-          border-bottom: 2px solid rgba(255, 201, 40, 0.45);
+          border-bottom: 1px solid rgba(56, 189, 248, 0.35);
           flex-shrink: 0;
         }
 
@@ -379,8 +384,8 @@ export default function CoachChatbot() {
           width: 44px;
           height: 44px;
           border-radius: 12px;
-          background: rgba(255, 255, 255, 0.06);
-          border: 1px solid rgba(255, 201, 40, 0.4);
+          background: rgba(30, 167, 255, 0.1);
+          border: 1px solid rgba(56, 189, 248, 0.45);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -443,16 +448,16 @@ export default function CoachChatbot() {
         }
 
         .wfz-cb-icon-btn:hover {
-          background: rgba(255, 201, 40, 0.22);
-          border-color: #FFC928;
-          color: #FFC928;
+          background: rgba(30, 167, 255, 0.22);
+          border-color: #38bdf8;
+          color: #38bdf8;
         }
 
         .wfz-cb-messages {
           flex: 1;
           overflow-y: auto;
           padding: 16px 14px;
-          background: #F7F9FC;
+          background: #040a14;
           display: flex;
           flex-direction: column;
           gap: 12px;
@@ -473,8 +478,8 @@ export default function CoachChatbot() {
           width: 28px;
           height: 28px;
           border-radius: 50%;
-          background: #FFFFFF;
-          border: 1px solid rgba(7, 26, 43, 0.12);
+          background: #0b1c36;
+          border: 1px solid rgba(56, 189, 248, 0.35);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -498,18 +503,18 @@ export default function CoachChatbot() {
         }
 
         .wfz-cb-bubble.assistant {
-          background: #FFFFFF;
-          color: #172033;
-          border: 1px solid rgba(7, 26, 43, 0.08);
+          background: #0b1c36;
+          color: #e2e8f0;
+          border: 1px solid rgba(56, 189, 248, 0.22);
           border-bottom-left-radius: 4px;
-          box-shadow: 0 2px 8px rgba(7, 26, 43, 0.04);
+          box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
         }
 
         .wfz-cb-bubble.user {
-          background: #155EEF;
+          background: linear-gradient(90deg, #0284c7, #2563eb);
           color: #FFFFFF;
           border-bottom-right-radius: 4px;
-          box-shadow: 0 4px 12px rgba(21, 94, 239, 0.24);
+          box-shadow: 0 4px 12px rgba(30, 167, 255, 0.28);
         }
 
         .wfz-cb-line {
@@ -537,7 +542,7 @@ export default function CoachChatbot() {
         }
 
         .wfz-cb-bubble.user .wfz-cb-bullet-dot {
-          background: #FFC928;
+          background: #7dd3fc;
         }
 
         .wfz-cb-chips {
@@ -548,9 +553,9 @@ export default function CoachChatbot() {
         }
 
         .wfz-cb-chip {
-          background: #EAF2FF;
-          color: #071A2B;
-          border: 1px solid rgba(21, 94, 239, 0.24);
+          background: rgba(30, 167, 255, 0.12);
+          color: #e0f2fe;
+          border: 1px solid rgba(56, 189, 248, 0.35);
           border-radius: 999px;
           padding: 6px 11px;
           font-size: 0.77rem;
@@ -561,9 +566,9 @@ export default function CoachChatbot() {
         }
 
         .wfz-cb-chip:hover {
-          background: #155EEF;
+          background: #0284c7;
           color: #FFFFFF;
-          border-color: #155EEF;
+          border-color: #38bdf8;
         }
 
         .wfz-cb-typing {
@@ -611,13 +616,13 @@ export default function CoachChatbot() {
         }
 
         .wfz-cb-cta-bar {
-          background: #EAF2FF;
+          background: #071324;
           padding: 7px 12px;
           display: flex;
           align-items: center;
           justify-content: space-between;
           gap: 8px;
-          border-top: 1px solid rgba(21, 94, 239, 0.14);
+          border-top: 1px solid rgba(56, 189, 248, 0.2);
           flex-shrink: 0;
         }
 
@@ -627,13 +632,13 @@ export default function CoachChatbot() {
           gap: 5px;
           font-size: 0.75rem;
           font-weight: 700;
-          color: #071A2B;
+          color: #e2e8f0;
           text-decoration: none;
           transition: color 0.16s ease;
         }
 
         .wfz-cb-cta-wa:hover {
-          color: #155EEF;
+          color: #38bdf8;
         }
 
         .wfz-cb-cta-join {
@@ -642,8 +647,8 @@ export default function CoachChatbot() {
           gap: 4px;
           font-size: 0.74rem;
           font-weight: 700;
-          background: #FFC928;
-          color: #071A2B;
+          background: linear-gradient(90deg, #0284c7, #2563eb);
+          color: #ffffff;
           padding: 4px 10px;
           border-radius: 999px;
           text-decoration: none;
@@ -651,14 +656,14 @@ export default function CoachChatbot() {
         }
 
         .wfz-cb-cta-join:hover {
-          background: #f3bc18;
+          background: linear-gradient(90deg, #0ea5e9, #1d4ed8);
           transform: translateY(-1px);
         }
 
         .wfz-cb-input-bar {
           padding: 10px 12px;
-          background: #FFFFFF;
-          border-top: 1px solid rgba(7, 26, 43, 0.08);
+          background: #081426;
+          border-top: 1px solid rgba(56, 189, 248, 0.2);
           display: flex;
           align-items: center;
           gap: 8px;
@@ -667,19 +672,19 @@ export default function CoachChatbot() {
 
         .wfz-cb-input {
           flex: 1;
-          border: 1px solid rgba(7, 26, 43, 0.16);
+          border: 1px solid rgba(56, 189, 248, 0.28);
           border-radius: 12px;
           padding: 9px 12px;
           font-size: 0.875rem;
-          color: #172033;
-          background: #F7F9FC;
+          color: #ffffff;
+          background: #040a14;
           outline: none;
           transition: border-color 0.18s ease, background 0.18s ease;
         }
 
         .wfz-cb-input:focus {
-          border-color: #155EEF;
-          background: #FFFFFF;
+          border-color: #38bdf8;
+          background: #050f1e;
         }
 
         .wfz-cb-send-btn {
@@ -771,7 +776,7 @@ export default function CoachChatbot() {
               transition={{ duration: 0.2 }}
             >
               <div className="wfz-cb-launcher-avatar">
-                <img src="/logo-dark-bg.png" alt="World Fitness Zone Coach AI" />
+                <img src="/wfz-logo.png" alt="World Fitness Zone Coach AI" />
                 <span className="wfz-cb-online-dot" aria-hidden="true" />
               </div>
               <div className="wfz-cb-launcher-text">
@@ -794,11 +799,11 @@ export default function CoachChatbot() {
               <div className="wfz-cb-header">
                 <div className="wfz-cb-header-left">
                   <div className="wfz-cb-header-logo">
-                    <img src="/logo-dark-bg.png" alt="World Fitness Zone" />
+                    <img src="/wfz-logo.png" alt="World Fitness Zone" />
                   </div>
                   <div>
                     <h3 className="wfz-cb-header-title">
-                      Coach James AI <Sparkles size={14} color="#FFC928" />
+                      Coach James AI
                     </h3>
                     <p className="wfz-cb-header-sub">
                       <span className="wfz-cb-status-pill" aria-hidden="true" />
@@ -834,7 +839,7 @@ export default function CoachChatbot() {
                   <div key={msg.id} className={`wfz-cb-msg-row ${msg.role}`}>
                     {msg.role === "assistant" && (
                       <div className="wfz-cb-msg-avatar">
-                        <img src="/logo.png" alt="Coach" />
+                        <img src="/wfz-logo.png" alt="Coach" />
                       </div>
                     )}
                     <div className={`wfz-cb-bubble ${msg.role}`}>
@@ -861,7 +866,7 @@ export default function CoachChatbot() {
                 {isLoading && (
                   <div className="wfz-cb-msg-row assistant">
                     <div className="wfz-cb-msg-avatar">
-                      <img src="/logo.png" alt="Coach" />
+                      <img src="/wfz-logo.png" alt="Coach" />
                     </div>
                     <div
                       className="wfz-cb-bubble assistant wfz-cb-typing"

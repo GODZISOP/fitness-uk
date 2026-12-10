@@ -40,7 +40,7 @@ const POPUP_VARIANTS = [
     mode: "form",
     leadType: "free_lower_body_card",
     badge: "FREE TRAINING CARD",
-    accent: "#ffc928",
+    accent: "#38bdf8",
     title: 'Get Our Free "4-Week Joint-Friendly Lower Body Card"',
     description:
       "Build strong glutes and pain-free knees without flaring up your lower back. Enter your email and we'll send the step-by-step routine straight to your inbox.",
@@ -281,20 +281,24 @@ export default function LeadCapturePopup() {
         width: "100%",
         maxHeight: "92svh",
         overflowY: "auto",
-        borderRadius: "20px 20px 0 0",
-        padding: "1.5rem 1.25rem 2rem",
-        background: "#fff",
-        borderTop: `5px solid ${variant.accent}`,
-        position: "relative",
-        animation: "wfzSlideUp 0.35s cubic-bezier(0.32,0.72,0,1) both",
-      }
-    : {
-        width: "100%",
-        maxWidth: "470px",
-        borderRadius: "20px",
-        padding: "2rem 1.75rem",
-        background: "#fff",
-        borderTop: `5px solid ${variant.accent}`,
+    borderRadius: "20px 20px 0 0",
+    padding: "1.5rem 1.25rem 2rem",
+    background: "#071324",
+    color: "#ffffff",
+    border: "1px solid rgba(56, 189, 248, 0.35)",
+    borderTop: `5px solid ${variant.accent}`,
+    position: "relative",
+    animation: "wfzSlideUp 0.35s cubic-bezier(0.32,0.72,0,1) both",
+  }
+  : {
+    width: "100%",
+    maxWidth: "470px",
+    borderRadius: "20px",
+    padding: "2rem 1.75rem",
+    background: "#071324",
+    color: "#ffffff",
+    border: "1px solid rgba(56, 189, 248, 0.35)",
+    borderTop: `5px solid ${variant.accent}`,
         position: "relative",
         animation: "wfzFadeIn 0.3s ease both",
       };
@@ -347,7 +351,7 @@ export default function LeadCapturePopup() {
               fontSize: isMobile ? "1.32rem" : "1.52rem",
               fontWeight: 900,
               lineHeight: 1.2,
-              color: "#071a2b",
+              color: "#ffffff",
               margin: "0 0 0.65rem",
             }}
           >
@@ -357,7 +361,7 @@ export default function LeadCapturePopup() {
           <p
             style={{
               fontSize: "0.94rem",
-              color: "#475467",
+              color: "#cbd5e1",
               lineHeight: 1.6,
               marginBottom: "1.15rem",
             }}
@@ -435,15 +439,15 @@ export default function LeadCapturePopup() {
                   style={{
                     margin: 0,
                     padding: "0.85rem 1rem",
-                    background: "#f8fafc",
+                    background: "rgba(11, 26, 51, 0.85)",
                     borderRadius: "12px",
-                    border: "1px solid #e2e8f0",
+                    border: "1px solid rgba(56, 189, 248, 0.25)",
                     listStyle: "none",
                     display: "flex",
                     flexDirection: "column",
                     gap: "0.45rem",
                     fontSize: "0.88rem",
-                    color: "#334155",
+                    color: "#cbd5e1",
                     fontWeight: 500,
                   }}
                 >

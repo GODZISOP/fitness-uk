@@ -10,7 +10,7 @@ export default function ConsultationModal({ isOpen, onClose }) {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [preferredTime, setPreferredTime] = useState("Morning (8am – 12pm UK)");
-  const [goal, setGoal] = useState("13-Week Transformation (Tier 1–3)");
+  const [goal, setGoal] = useState("13-Week Transformation (Tier 1–4)");
   const [notes, setNotes] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState({ type: "", text: "" });
@@ -85,14 +85,15 @@ export default function ConsultationModal({ isOpen, onClose }) {
           maxWidth: "500px",
           maxHeight: "90svh",
           overflowY: "auto",
-          background: "#ffffff",
+          background: "#071324",
+          border: "1px solid rgba(56, 189, 248, 0.35)",
           borderRadius: "20px",
-          borderTop: "5px solid #ffc928",
+          borderTop: "5px solid #1ea7ff",
           padding: "2rem 1.75rem",
           position: "relative",
-          boxShadow: "0 24px 60px rgba(7, 26, 43, 0.35)",
+          boxShadow: "0 24px 60px rgba(0, 0, 0, 0.65)",
           fontFamily: "var(--font-inter), sans-serif",
-          color: "#071a2b",
+          color: "#ffffff",
         }}
       >
         <button
@@ -106,9 +107,9 @@ export default function ConsultationModal({ isOpen, onClose }) {
             width: "34px",
             height: "34px",
             borderRadius: "50%",
-            border: "none",
-            background: "#f1f5f9",
-            color: "#071a2b",
+            border: "1px solid rgba(56, 189, 248, 0.3)",
+            background: "rgba(15, 34, 66, 0.85)",
+            color: "#ffffff",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -123,8 +124,9 @@ export default function ConsultationModal({ isOpen, onClose }) {
             display: "inline-flex",
             alignItems: "center",
             gap: "6px",
-            background: "#eaf2ff",
-            color: "#155eef",
+            background: "rgba(29, 155, 240, 0.16)",
+            border: "1px solid rgba(56, 189, 248, 0.35)",
+            color: "#38bdf8",
             padding: "4px 10px",
             borderRadius: "999px",
             fontSize: "11px",
@@ -150,7 +152,7 @@ export default function ConsultationModal({ isOpen, onClose }) {
           Book Your Free Consultation
         </h3>
 
-        <p style={{ fontSize: "0.92rem", color: "#475467", lineHeight: 1.55, margin: "0 0 1.25rem" }}>
+        <p style={{ fontSize: "0.92rem", color: "#cbd5e1", lineHeight: 1.55, margin: "0 0 1.25rem" }}>
           Tell us about your fitness goals and preferred time. We&apos;ll send confirmation directly to your inbox and share Coach James&apos;s booking link.
         </p>
 
@@ -165,8 +167,8 @@ export default function ConsultationModal({ isOpen, onClose }) {
                 alignItems: "center",
                 justifyContent: "center",
                 gap: "8px",
-                background: "#ffc928",
-                color: "#071a2b",
+                background: "linear-gradient(90deg, #0284c7, #2563eb)",
+                color: "#ffffff",
                 fontWeight: 800,
                 padding: "0.95rem 1.4rem",
                 borderRadius: "12px",
@@ -201,7 +203,7 @@ export default function ConsultationModal({ isOpen, onClose }) {
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
-              style={{ padding: "0.78rem 0.95rem", borderRadius: "10px", border: "1px solid #cbd5e1", fontSize: "0.94rem" }}
+              style={{ padding: "0.78rem 0.95rem", borderRadius: "10px", border: "1px solid rgba(56, 189, 248, 0.32)", background: "rgba(11, 26, 51, 0.9)", color: "#ffffff", fontSize: "0.94rem" }}
             />
             <input
               type="email"
@@ -209,7 +211,7 @@ export default function ConsultationModal({ isOpen, onClose }) {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              style={{ padding: "0.78rem 0.95rem", borderRadius: "10px", border: "1px solid #cbd5e1", fontSize: "0.94rem" }}
+              style={{ padding: "0.78rem 0.95rem", borderRadius: "10px", border: "1px solid rgba(56, 189, 248, 0.32)", background: "rgba(11, 26, 51, 0.9)", color: "#ffffff", fontSize: "0.94rem" }}
             />
             <input
               type="tel"
@@ -217,14 +219,15 @@ export default function ConsultationModal({ isOpen, onClose }) {
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               required
-              style={{ padding: "0.78rem 0.95rem", borderRadius: "10px", border: "1px solid #cbd5e1", fontSize: "0.94rem" }}
+              style={{ padding: "0.78rem 0.95rem", borderRadius: "10px", border: "1px solid rgba(56, 189, 248, 0.32)", background: "rgba(11, 26, 51, 0.9)", color: "#ffffff", fontSize: "0.94rem" }}
             />
             <select
               value={goal}
               onChange={(e) => setGoal(e.target.value)}
-              style={{ padding: "0.78rem 0.95rem", borderRadius: "10px", border: "1px solid #cbd5e1", fontSize: "0.94rem", background: "#fff" }}
+              style={{ padding: "0.78rem 0.95rem", borderRadius: "10px", border: "1px solid rgba(56, 189, 248, 0.32)", fontSize: "0.94rem", background: "#0b1c36", color: "#ffffff" }}
             >
-              <option value="13-Week Transformation (Tier 1–3)">13-Week Transformation (Tier 1–3)</option>
+              <option value="13-Week Transformation (Tier 1–4)">13-Week Transformation (Tier 1–4)</option>
+              <option value="Tier 4 — 2-Week Egypt Transformation Camp">Tier 4 — 2-Week Egypt Transformation Camp</option>
               <option value="12-Week Over-40 Strength Blueprint">12-Week Over-40 Strength Blueprint</option>
               <option value="Meal Plan & Eating Habit Reset">Meal Plan &amp; Eating Habit Reset</option>
               <option value="1-on-1 Personal Gym Coaching">1-on-1 Personal Gym Coaching</option>
@@ -232,7 +235,7 @@ export default function ConsultationModal({ isOpen, onClose }) {
             <select
               value={preferredTime}
               onChange={(e) => setPreferredTime(e.target.value)}
-              style={{ padding: "0.78rem 0.95rem", borderRadius: "10px", border: "1px solid #cbd5e1", fontSize: "0.94rem", background: "#fff" }}
+              style={{ padding: "0.78rem 0.95rem", borderRadius: "10px", border: "1px solid rgba(56, 189, 248, 0.32)", fontSize: "0.94rem", background: "#0b1c36", color: "#ffffff" }}
             >
               <option value="Morning (8am – 12pm UK)">Morning (8am – 12pm UK)</option>
               <option value="Afternoon (12pm – 5pm UK)">Afternoon (12pm – 5pm UK)</option>
@@ -244,10 +247,10 @@ export default function ConsultationModal({ isOpen, onClose }) {
               placeholder="Anything you'd like Coach James to know? (Optional)"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              style={{ padding: "0.78rem 0.95rem", borderRadius: "10px", border: "1px solid #cbd5e1", fontSize: "0.92rem", resize: "vertical" }}
+              style={{ padding: "0.78rem 0.95rem", borderRadius: "10px", border: "1px solid rgba(56, 189, 248, 0.32)", background: "rgba(11, 26, 51, 0.9)", color: "#ffffff", fontSize: "0.92rem", resize: "vertical" }}
             />
             {status.type === "error" && (
-              <p style={{ margin: 0, color: "#dc2626", fontSize: "0.85rem", fontWeight: 600 }}>{status.text}</p>
+              <p style={{ margin: 0, color: "#f87171", fontSize: "0.85rem", fontWeight: 600 }}>{status.text}</p>
             )}
             <button
               type="submit"
@@ -257,8 +260,8 @@ export default function ConsultationModal({ isOpen, onClose }) {
                 alignItems: "center",
                 justifyContent: "center",
                 gap: "8px",
-                background: "#ffc928",
-                color: "#071a2b",
+                background: "linear-gradient(90deg, #0284c7, #2563eb)",
+                color: "#ffffff",
                 border: "none",
                 borderRadius: "12px",
                 padding: "0.92rem 1.25rem",

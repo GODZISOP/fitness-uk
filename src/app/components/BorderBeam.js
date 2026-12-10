@@ -11,8 +11,8 @@ export default function BorderBeam({
   duration = 8,
   borderWidth = 2,
   anchor = 90,
-  colorFrom = "var(--color-primary, #155EEF)",
-  colorTo = "var(--color-action-yellow, #FFC928)",
+  colorFrom = "#1ea7ff",
+  colorTo = "#38bdf8",
   delay = 0,
   style = {}
 }) {

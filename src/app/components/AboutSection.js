@@ -3,7 +3,6 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import aboutImage from "../image copy 6.png";
 
 import ScrollHeading from "./ScrollHeading";
 
@@ -100,7 +99,7 @@ export default function AboutSection() {
             <a href="https://wa.me/447776899913?text=Hi%20Coach%20James%2C%20I%27d%20like%20to%20get%20started%20with%20World%20Fitness%20Zone!" target="_blank" rel="noopener noreferrer" className="about-btn">
               GET STARTED TODAY <span className="arrow">&rarr;</span>
             </a>
-            <Link href="/transformations/20-year-journey" className="about-btn" style={{ background: "transparent", border: "1px solid var(--color-primary)", color: "var(--color-primary)" }}>
+            <Link href="/transformations/20-year-journey" className="about-btn" style={{ background: "rgba(30, 167, 255, 0.1)", border: "1px solid rgba(56, 189, 248, 0.45)", color: "#e0f2fe" }}>
               COACH&apos;S 20 YEAR JOURNEY <span className="arrow">&rarr;</span>
             </Link>
           </motion.div>
@@ -114,11 +113,21 @@ export default function AboutSection() {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
         >
-          <div className="about-image-wrap" style={{ position: "relative", width: "100%", height: "100%" }}>
+          <div className="about-image-wrap" style={{ position: "relative", width: "100%", height: "100%", background: "transparent" }}>
             <Image
-              src={aboutImage}
+              src="/images/about-coach-runner.png"
               alt="Core Strength"
+              width={798}
+              height={1024}
               className="about-image"
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "contain",
+                objectPosition: "center",
+                display: "block",
+                filter: "drop-shadow(0 14px 36px rgba(30, 167, 255, 0.32))",
+              }}
               priority
             />
           </div>

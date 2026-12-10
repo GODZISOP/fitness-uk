@@ -1748,7 +1748,7 @@ export default function ResourcesPage() {
         <div className="login-box">
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '0.85rem' }}>
             <img
-              src="/logo.png"
+              src="/wfz-logo.png"
               alt="World Fitness Zone"
               style={{ height: '84px', width: 'auto', objectFit: 'contain' }}
             />
@@ -1858,7 +1858,7 @@ export default function ResourcesPage() {
       <div className="portal-top-bar">
         <div className="portal-brand">
           <img
-            src="/logo.png"
+            src="/wfz-logo.png"
             alt="World Fitness Zone"
             style={{ height: '38px', width: 'auto', objectFit: 'contain' }}
           />

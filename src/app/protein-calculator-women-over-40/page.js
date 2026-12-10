@@ -310,7 +310,7 @@ export default function ProteinCalculatorPage() {
                       Email My Custom Macro Blueprint Automatically
                     </h3>
                   </div>
-                  <p style={{ fontSize: "0.92rem", color: "#475467", marginBottom: "1rem", lineHeight: 1.55 }}>
+                  <p style={{ fontSize: "0.92rem", color: "#cbd5e1", marginBottom: "1rem", lineHeight: 1.55 }}>
                     Get a copy of these exact numbers plus Coach James&apos;s Over-40 High-Protein Anchor Rules sent straight to your inbox.
                   </p>
 
@@ -346,11 +346,11 @@ export default function ProteinCalculatorPage() {
                     </form>
                   )}
 
-                  <div style={{ marginTop: "1.25rem", paddingTop: "1rem", borderTop: "1px solid #e2e8f0", display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.75rem", flexWrap: "wrap" }}>
-                    <Link href="/training-split-quiz" style={{ color: "#155eef", fontWeight: 700, fontSize: "0.9rem", textDecoration: "none" }}>
+                  <div style={{ marginTop: "1.25rem", paddingTop: "1rem", borderTop: "1px solid rgba(56, 189, 248, 0.2)", display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.75rem", flexWrap: "wrap" }}>
+                    <Link href="/training-split-quiz" style={{ color: "#38bdf8", fontWeight: 700, fontSize: "0.9rem", textDecoration: "none" }}>
                       Take the 60-Second Split Quiz →
                     </Link>
-                    <Link href="/blueprint" style={{ color: "#071a2b", fontWeight: 800, fontSize: "0.9rem", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                    <Link href="/blueprint" style={{ color: "#38bdf8", fontWeight: 800, fontSize: "0.9rem", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "4px" }}>
                       View 12-Week Blueprint <ArrowRight size={14} />
                     </Link>
                   </div>

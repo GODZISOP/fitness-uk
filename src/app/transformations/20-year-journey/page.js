@@ -20,7 +20,7 @@ export default function JourneyPage() {
   return (
     <>
       <Loader />
-      <Navbar isScrolled={isScrolled} theme="default" />
+      <Navbar isScrolled={isScrolled} theme="dark" />
       <div style={{ paddingTop: "80px", minHeight: "100vh", backgroundColor: "#0a1128", display: "flex", flexDirection: "column" }}>
         <JourneyVideoSection />
       </div>

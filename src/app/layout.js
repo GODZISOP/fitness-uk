@@ -22,7 +22,7 @@ export const metadata = {
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
-      { url: "/logo.png", type: "image/png" },
+      { url: "/wfz-logo.png", type: "image/png" },
     ],
     shortcut: "/favicon.ico",
     apple: "/apple-icon.png",
@@ -38,7 +38,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
-        <link rel="preload" href="/logo-compressed.webp" as="image" />
+        <link rel="preload" href="/wfz-logo.webp" as="image" />
         <link rel="preload" href="/dumbbell-frames/ezgif-frame-001.png" as="image" />
       </head>
       <body className={`${inter.variable} ${outfit.variable}`}>

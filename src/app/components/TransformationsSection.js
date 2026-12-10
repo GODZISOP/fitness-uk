@@ -1240,7 +1240,7 @@ export default function TransformationsSection() {
       </section>
 
       {/* SECTION 6.7: CLIENT TRANSFORMATION VIDEOS */}
-      <section className="mindset-mastery-section" style={{ paddingTop: "2.5rem", background: "#f7f9fc" }}>
+      <section className="mindset-mastery-section" style={{ paddingTop: "2.5rem", background: "#040a14" }}>
         <div className="mindset-header-box">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -1292,11 +1292,11 @@ export default function TransformationsSection() {
               viewport={{ once: true }}
               transition={{ duration: 0.55, delay: idx * 0.06 }}
               style={{
-                background: "#ffffff",
-                border: "1px solid #e2e8f0",
+                background: "linear-gradient(180deg, rgba(11, 26, 51, 0.92), rgba(5, 11, 22, 0.98))",
+                border: "1px solid rgba(56, 189, 248, 0.28)",
                 borderRadius: "18px",
                 overflow: "hidden",
-                boxShadow: "0 12px 30px rgba(7, 26, 43, 0.07)",
+                boxShadow: "0 14px 36px rgba(0, 0, 0, 0.45)",
                 display: "flex",
                 flexDirection: "column",
               }}
@@ -1326,8 +1326,8 @@ export default function TransformationsSection() {
                     position: "absolute",
                     top: "10px",
                     left: "10px",
-                    background: "#ffc928",
-                    color: "#071a2b",
+                    background: "#1ea7ff",
+                    color: "#ffffff",
                     fontSize: "0.68rem",
                     fontWeight: 900,
                     letterSpacing: "0.06em",
@@ -1346,7 +1346,7 @@ export default function TransformationsSection() {
                     fontFamily: "var(--font-outfit), sans-serif",
                     fontSize: "1.02rem",
                     fontWeight: 800,
-                    color: "#071a2b",
+                    color: "#ffffff",
                     margin: "0 0 0.3rem",
                   }}
                 >
@@ -1355,7 +1355,7 @@ export default function TransformationsSection() {
                 <p
                   style={{
                     fontSize: "0.85rem",
-                    color: "#475467",
+                    color: "#cbd5e1",
                     margin: 0,
                     lineHeight: 1.45,
                   }}
@@ -1465,9 +1465,9 @@ export default function TransformationsSection() {
               display: "inline-flex",
               alignItems: "center",
               gap: "0.45rem",
-              background: "rgba(255, 201, 40, 0.16)",
-              border: "1px solid rgba(255, 201, 40, 0.45)",
-              color: "#ffc928",
+              background: "rgba(30, 167, 255, 0.16)",
+              border: "1px solid rgba(56, 189, 248, 0.45)",
+              color: "#38bdf8",
               padding: "0.4rem 1rem",
               borderRadius: "999px",
               fontSize: "0.78rem",
@@ -1517,14 +1517,14 @@ export default function TransformationsSection() {
             <Link
               href="/blueprint"
               style={{
-                background: "#ffc928",
-                color: "#071a2b",
+                background: "linear-gradient(90deg, #0284c7, #2563eb)",
+                color: "#ffffff",
                 fontWeight: 800,
                 padding: "0.95rem 1.75rem",
                 borderRadius: "12px",
                 textDecoration: "none",
                 fontSize: "1rem",
-                boxShadow: "0 10px 25px rgba(255, 201, 40, 0.3)",
+                boxShadow: "0 10px 25px rgba(30, 167, 255, 0.34)",
               }}
             >
               Get Instant Access — 12-Week Blueprint (&pound;299) &rarr;
@@ -1569,7 +1569,7 @@ export default function TransformationsSection() {
               href="https://wa.me/447776899913?text=Hi%20Coach%20James%2C%20I%20saw%20the%20client%20transformations%20and%20want%20to%20get%20access!"
               target="_blank"
               rel="noopener noreferrer"
-              style={{ color: "#ffc928", fontWeight: 700, textDecoration: "underline" }}
+              style={{ color: "#38bdf8", fontWeight: 700, textDecoration: "underline" }}
             >
               Message Coach James on WhatsApp
             </a>
