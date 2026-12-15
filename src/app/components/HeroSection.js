@@ -22,8 +22,12 @@ const HERO_BANNERS = [
     alt: "Coach James & Partner — World Fitness Zone",
   },
   {
-    src: "/images/hero-banner-coach-branded.jpg",
-    alt: "Coach James Strength Coaching — World Fitness Zone",
+    src: "/images/trainers/poster-bg-2.jpg",
+    alt: "Coach James & Client — World Fitness Zone",
+  },
+  {
+    src: "/images/trainers/poster-dumbbell.jpg",
+    alt: "Coach James Dumbbell Coaching — World Fitness Zone",
   },
 ];
 
@@ -127,7 +131,7 @@ export default function HeroSection() {
                 sizes="100vw"
                 style={{
                   objectFit: "cover",
-                  objectPosition: "right top",
+                  objectPosition: "right 24%",
                 }}
               />
             </motion.div>

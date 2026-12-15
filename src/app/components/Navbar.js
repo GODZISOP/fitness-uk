@@ -32,6 +32,7 @@ export default function Navbar({ isScrolled: isScrolledProp, theme = "dark" }) {
     { name: "Home", href: "/", isRoute: true, hash: "#home" },
     { name: "Services", href: "/#services", isRoute: false, hash: "#services" },
     { name: "About Us", href: "/about", isRoute: true, hash: null },
+    { name: "Trainers", href: "/trainers", isRoute: true, hash: null },
     { name: "Meal Plans", href: "/meal-plans", isRoute: true, hash: null },
     {
       name: "Exercises",
@@ -189,10 +190,10 @@ export default function Navbar({ isScrolled: isScrolledProp, theme = "dark" }) {
         }
         @media (min-width: 1024px) {
           .navbar .nav-links {
-            gap: clamp(0.9rem, 1.35vw, 1.65rem) !important;
+            gap: clamp(0.7rem, 1.05vw, 1.35rem) !important;
           }
           .navbar .nav-link {
-            font-size: 0.92rem !important;
+            font-size: 0.9rem !important;
           }
           .navbar .nav-cta {
             padding: 0.65rem 1.25rem !important;

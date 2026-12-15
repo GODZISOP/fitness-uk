@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
+import wfzLogo from "../wfz-logo.png";
 
 let hasShownLoader = false;
 
@@ -47,10 +48,18 @@ export default function Loader() {
             <div className="loader-circle-spinner"></div>
             
             <div className="loader-logo-wrapper">
-              <img 
-                src="/wfz-logo.webp" 
+              <Image 
+                src={wfzLogo} 
                 alt="World Fitness Zone" 
-                style={{ objectFit: "contain", height: "135px", width: "135px" }}
+                width={135}
+                height={152}
+                priority
+                style={{
+                  objectFit: "contain",
+                  height: "135px",
+                  width: "auto",
+                  filter: "drop-shadow(0 0 2px rgba(255, 255, 255, 0.85)) drop-shadow(0 0 16px rgba(30, 167, 255, 0.45))",
+                }}
               />
             </div>
           </div>

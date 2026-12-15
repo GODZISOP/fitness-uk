@@ -16,7 +16,13 @@ export default function Footer() {
               alt="World Fitness Zone" 
               height={85} 
               width={100} 
-              style={{ objectFit: "contain", height: "85px", width: "auto", marginBottom: "1rem" }} 
+              style={{
+                objectFit: "contain",
+                height: "85px",
+                width: "auto",
+                marginBottom: "1rem",
+                filter: "drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.85)) drop-shadow(0 0 14px rgba(30, 167, 255, 0.42))",
+              }} 
             />
             <p>Forging unbreakable strength and resilience since 2007. Join the elite.</p>
           </div>
@@ -26,6 +32,7 @@ export default function Footer() {
               <h4>BLUEPRINT &amp; TOOLS</h4>
               <ul>
                 <li><Link href="/blueprint">12-Week Blueprint (£299)</Link></li>
+                <li><Link href="/trainers">Global PT Directory</Link></li>
                 <li><Link href="/protein-calculator-women-over-40">Over-40 Protein Calculator</Link></li>
                 <li><Link href="/training-split-quiz">60s Training Split Quiz</Link></li>
                 <li><Link href="/meal-plans">Meal Plans</Link></li>
