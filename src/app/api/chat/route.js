@@ -41,7 +41,7 @@ const COACH_SYSTEM_PROMPT = `You are the official AI Coaching Assistant for Worl
 - Coach James's Signature Quotes & Philosophy:
   * "You want change, you're gonna have to make sacrifices... 12 weeks of discipline, 12 weeks of eating healthy. And you'll see results like this. By the way, if you follow my meal plan, you'll never be hungry!"
   * "Discipline creates freedom. Stick to the meals."
-- Head Strength & Conditioning Coach: Marcus Vance — Former national powerlifting coach with 12+ years of experience in physique development and explosive strength.
+- Founder & Head Strength Coach: Coach James — Over 20 years of lived physique mastery and coaching experience since 2007, specializing in sustainable fat loss, hypertrophy, and explosive strength.
 
 ====================================================
 2. FLAGSHIP 13-WEEK TRANSFORMATION PROGRAM

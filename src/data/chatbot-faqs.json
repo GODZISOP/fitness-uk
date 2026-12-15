@@ -137,7 +137,7 @@
     "question": "Expert Trainer",
     "aliases": [
       "who are the trainers at world fitness zone",
-      "who is marcus vance",
+      "who is coach james",
       "tell me about your coaching team and qualifications",
       "are your trainers certified"
     ],
@@ -146,12 +146,12 @@
       "trainer",
       "trainers",
       "team",
-      "marcus",
-      "vance",
+      "james",
+      "coach",
       "certified",
       "coaches"
     ],
-    "answer": "World Fitness Zone is led by Founder & Head Coach James (20+ years of lived physique mastery and coaching in London since 2007) alongside Marcus Vance, our Head Strength & Conditioning Coach — a former national powerlifting coach with 12+ years of experience in physique development and explosive strength training.",
+    "answer": "World Fitness Zone is led by Founder & Head Coach James (20+ years of lived physique mastery and coaching in the UK since 2007), specializing in 13-week body transformations, custom meal plans, strength conditioning, and Tier 4 coaching.",
     "source": "seed",
     "updatedAt": "2026-11-15T00:00:00.000Z"
   },
@@ -198,28 +198,6 @@
       "check-in"
     ],
     "answer": "Every client receives personalized meal guidelines calibrated to their calorie and macro needs alongside continuous body composition tracking and regular photo/metric check-ins — removing all guesswork so fat loss and lean muscle gain stay predictable week by week.",
-    "source": "seed",
-    "updatedAt": "2026-11-15T00:00:00.000Z"
-  },
-  {
-    "id": "faq-09",
-    "category": "Program",
-    "question": "Why is the transformation program 13 weeks maximum?",
-    "aliases": [
-      "why only 13 weeks",
-      "what happens after 13 weeks",
-      "do i have to stay subscribed forever after 13 weeks"
-    ],
-    "keywords": [
-      "why",
-      "maximum",
-      "13 weeks",
-      "after",
-      "lock",
-      "dependency",
-      "graduate"
-    ],
-    "answer": "Coach James deliberately caps the structured program at 13 weeks maximum: Week 1 is your preparation phase (baseline testing, metabolic reset, and routine setup), followed by 12 full weeks of momentum, hard work, and mental and physical discipline. His mission is NOT to tie you to a trainer forever — you transform your physique AND learn permanent habits so you graduate confident and self-sufficient for life.",
     "source": "seed",
     "updatedAt": "2026-11-15T00:00:00.000Z"
   },
@@ -512,5 +490,67 @@
     "answer": "Hey there. First off, welcome to the grind. That soreness after heavy squats is actually a good sign; it means you challenged your muscles and stimulated growth. Coach James often says, \"You want change, you're gonna have to make sacrifices.\" DOMS is part of that process.\n\nHere is the protocol to manage it effectively and keep moving forward:\n\n1.  Hydration is Non-Negotiable: Stick to the 3.5L clean water daily standard. Start your morning with 500ml plus a pinch of Celtic sea salt to aid recovery and reduce inflammation.\n2.  Active Recovery: Do not sit around. Light movement, such as a 15-20 minute walk or gentle mobility work, helps flush out metabolic waste and reduces stiffness.\n3.  Nutrition: Ensure you are hitting your protein targets to repair tissue. If you are on the Intermediate or Advanced tiers, follow your pre/post-workout timing.\n4.  Sleep: Aim for 7-9 hours. This is when the actual muscle repair and hypertrophy happen.\n5.  Supplement Support: Continue your 5g Creatine Monohydrate post-workout and your Omega-3s to support joint health and reduce systemic inflammation.\n\nRemember, \"Discipline creates freedom.\" Stick to the meals and the routine. If the pain is sharp, localized, or feels like a joint injury rather than muscle ache, stop and consult a medical professional. For personalized advice on your specific recovery, message Coach James directly on WhatsApp at +44 7776899913.",
     "source": "groq_learned",
     "updatedAt": "2026-11-15T11:33:22.089Z"
+  },
+  {
+    "id": "learned-1797245895545",
+    "category": "Learned Q&A",
+    "question": "hello coach",
+    "aliases": [
+      "hello coach"
+    ],
+    "keywords": [
+      "hello",
+      "coach"
+    ],
+    "answer": "Hello! Welcome to World Fitness Zone. It is great to connect with you.\n\nHow can I help you today? Whether you are looking to start your 13-week transformation, need details on our customized meal plans, or just want to know more about Coach James's 20-year journey, we are here to guide you.\n\nFeel free to ask any questions about our services or the next steps to get started.",
+    "source": "groq_learned",
+    "updatedAt": "2026-12-14T10:58:15.545Z"
+  },
+  {
+    "id": "learned-1797245914933",
+    "category": "Learned Q&A",
+    "question": "i want to buy your services",
+    "aliases": [
+      "i want to buy your services"
+    ],
+    "keywords": [
+      "want",
+      "buy",
+      "services"
+    ],
+    "answer": "That is the right mindset. Discipline creates freedom, and we are here to help you achieve it.\n\nWe offer four main tiers to fit your goals:\n\n- Tier 1 (Guided Meal & Online Support): Monthly reviewed meal plan, 1-on-1 gym video call, and 24h direct support.\n- Tier 2 (Hybrid In-Person + Nutrition): Includes Tier 1 plus 1-on-1 gym training with Coach James 3x/week at any gym.\n- Tier 3 (Complete 13-Week Transformation VIP): Full eating habit reset, unlimited 1-on-1 gym training, custom training cards, and a FREE Official WFZ \"IN USE\" towel.\n- Tier 4 (Exclusive 2-Week Egypt Transformation Camp): All-inclusive 2-week camp in Egypt with flights, VIP accommodation, unlimited training, and custom meal plans.\n\nTo get started or discuss which tier fits your specific goals, please message Coach James directly on WhatsApp at +44 7776899913 or submit the inquiry form at /#contact on our website.\n\nWe also offer a 14-day free training pass if you would like to experience the coaching first.",
+    "source": "groq_learned",
+    "updatedAt": "2026-12-14T10:58:34.933Z"
+  },
+  {
+    "id": "learned-1797245937129",
+    "category": "Learned Q&A",
+    "question": "great",
+    "aliases": [
+      "great"
+    ],
+    "keywords": [
+      "great"
+    ],
+    "answer": "That is the energy we like.\n\nTo move forward, please reach out to Coach James directly via WhatsApp at +44 7776899913 or fill out the inquiry form at /#contact. He will guide you through the next steps, whether you are ready to start a tier or would like to try the 14-day free pass first.\n\nWe are here to support your journey toward peak performance.",
+    "source": "groq_learned",
+    "updatedAt": "2026-12-14T10:58:57.129Z"
+  },
+  {
+    "id": "learned-1797245981148",
+    "category": "Learned Q&A",
+    "question": "i dont want to buy your service",
+    "aliases": [
+      "i dont want to buy your service"
+    ],
+    "keywords": [
+      "dont",
+      "want",
+      "buy",
+      "service"
+    ],
+    "answer": "No problem at all. The choice is entirely yours.\n\nIf you are just looking for general advice, feel free to ask about our training methodology, nutrition principles, or the 13-week roadmap. We are happy to share insights on progressive overload, whole-food nutrition, and building sustainable habits, even if you decide not to work with us directly.\n\nIs there a specific fitness topic or training concept you would like to know more about?",
+    "source": "groq_learned",
+    "updatedAt": "2026-12-14T10:59:41.148Z"
   }
 ]

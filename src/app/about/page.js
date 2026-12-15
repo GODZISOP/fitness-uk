@@ -218,9 +218,9 @@ export default function AboutPage() {
   };
 
   const masterCoach = {
-    name: "Marcus Vance",
-    role: "Head Strength & Conditioning Coach",
-    bio: "Former national powerlifting coach with 12+ years experience molding elite physique & explosive strength. I believe in a science-backed approach to pushing limits.",
+    name: "Coach James",
+    role: "Founder & Head Strength Coach",
+    bio: "Founder of World Fitness Zone since 2007 with 20+ years of real-world physique mastery, fat loss, and explosive strength coaching built around science, discipline, and sustainable results.",
     image: coachImg1,
   };
 
@@ -737,7 +737,7 @@ export default function AboutPage() {
             
             <motion.div style={{ y: coachBtnY, opacity: coachBtnOpacity, position: 'relative', zIndex: 10, display: "flex", gap: "1rem", flexWrap: "wrap", marginTop: "2rem" }}>
               <Link href="/#contact" className="about-btn-yellow">
-                <span>Train with Marcus</span>
+                <span>Train with Coach James</span>
                 <span className="about-btn-icon-circle">
                   <ArrowUpRight size={16} strokeWidth={3} />
                 </span>
