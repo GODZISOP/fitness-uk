@@ -11,7 +11,7 @@ export const TRAINER_CATEGORIES = [
     label: "Elite • Tier 4",
     shortLabel: "Elite (Tier 4)",
     targetSlots: 3,
-    description: "Flagship Tier 4 leadership: Coach James (Andy) alongside 2 elite female transformation specialists.",
+    description: "Flagship Tier 4 leadership: Coach Jay James alongside 2 elite female transformation specialists.",
   },
   {
     id: "experienced",
@@ -78,23 +78,23 @@ export const PT_RECRUIT_TILES = [
 export const TRAINERS_ROSTER = [
   // ================= ELITE (3 PROFILES) =================
   {
-    id: "andy-james-elite",
+    id: "jay-james-elite",
     slotNumber: 1,
     refCode: "WFZ-ELITE-01",
     category: "elite",
     categoryLabel: "Elite • Tier 4",
     credentialBadge: "Founder & Tier 4 Head Coach",
-    name: "Coach James (Andy)",
+    name: "Coach Jay James",
     title: "20-Year Veteran Coach • Tier 4 Camp Director",
     location: "United Kingdom & Egypt Camp",
     experience: "20+ Years Coaching",
     status: "available", // "available" | "fully_booked" | "coming_soon"
     statusLabel: "Open For Inquiries",
-    image: "/images/trainers/coach-james-real.jpg",
+    image: "/images/trainers/coach-jay-james.jpg",
     specialties: ["Weight Loss", "Muscle Building", "Strength & Conditioning", "Wellness & Fitness"],
     bio: "Founder of World Fitness Zone since 2007. Leading 1-on-1 elite transformations, 13-week programmes, and the all-inclusive 2-week Tier 4 Egypt camp.",
     whatsappPrefill:
-      "Hi Coach James (Andy), I found your profile on the Global Personal Trainer Network (Ref: WFZ-ELITE-01) and would like to enquire about 1-on-1 coaching.",
+      "Hi Coach Jay James, I found your profile on the Global Personal Trainer Network (Ref: WFZ-ELITE-01) and would like to enquire about 1-on-1 coaching.",
   },
   {
     id: "elena-vance-elite",

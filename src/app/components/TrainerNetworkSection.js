@@ -305,7 +305,7 @@ export default function TrainerNetworkSection({ mode = "full" }) {
             <div className="wfz-poster-globe-stage">
               <div className="wfz-poster-team-cutout">
                 <Image
-                  src="/images/trainers/poster-team-lineup.jpg"
+                  src="/images/trainers/poster-team-lineup-v2.jpg"
                   alt="Coach James and World Fitness Zone Personal Trainers"
                   fill
                   sizes="680px"
@@ -316,7 +316,7 @@ export default function TrainerNetworkSection({ mode = "full" }) {
 
             <div className="wfz-poster-right-pitch">
               <h2 className="wfz-poster-pitch-title">
-                Discover qualified <span>personal trainers</span> from around the world.
+                Discover qualified and experienced <span>personal trainers</span> from around the world
               </h2>
               <p className="wfz-poster-pitch-sub">
                 Find the trainer to help you achieve your fitness goals, no matter where you are.
@@ -352,7 +352,7 @@ export default function TrainerNetworkSection({ mode = "full" }) {
                   Global Personal Trainer <span>Directory</span>
                 </h2>
                 <p className="wfz-tn-dir-subtitle">
-                  Coach James (Andy) is open for direct WhatsApp inquiries right now. Featured showcase coaches appear alongside upcoming Coming Soon roster slots.
+                  Coach Jay James is open for direct WhatsApp inquiries right now. Featured showcase coaches appear alongside upcoming Coming Soon roster slots.
                 </p>
               </div>
 
