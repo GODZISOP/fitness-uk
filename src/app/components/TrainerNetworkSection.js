@@ -352,7 +352,7 @@ export default function TrainerNetworkSection({ mode = "full" }) {
                   Global Personal Trainer <span>Directory</span>
                 </h2>
                 <p className="wfz-tn-dir-subtitle">
-                  Coach Jay James is open for direct WhatsApp inquiries right now. Featured showcase coaches appear alongside upcoming Coming Soon roster slots.
+                  All featured coaches are open for direct WhatsApp inquiries right now. Featured showcase coaches appear alongside upcoming Coming Soon roster slots.
                 </p>
               </div>
 
@@ -612,7 +612,7 @@ export default function TrainerNetworkSection({ mode = "full" }) {
                 ARE YOU A QUALIFIED PERSONAL TRAINER?
               </div>
               <div className="wfz-poster-cta-desc">
-                Get featured worldwide on WorldFitnessZone.co.uk — custom PT profile card, verified badge, and direct client leads with 0% commission.
+                <strong>Special Offer: FREE until 31 December</strong> — then <strong>£120/year</strong> flat rate (or <strong>£10/month</strong> installment). Get a full internet profile tailored to you with full listings and a direct WhatsApp booking button with <strong>0% commission</strong> taken by World Fitness Zone.
               </div>
               <button
                 type="button"
@@ -625,9 +625,9 @@ export default function TrainerNetworkSection({ mode = "full" }) {
 
             <div className="wfz-poster-cta-right">
               <div className="wfz-poster-cta-right-title">WORLD FITNESS ZONE</div>
-              <div className="wfz-poster-cta-right-sub">GLOBAL TRAINER DIRECTORY</div>
+              <div className="wfz-poster-cta-right-sub">£120/YEAR • FREE UNTIL 31 DEC</div>
               <span className="wfz-tn-ref-code" style={{ marginTop: "0.35rem" }}>
-                0% COMMISSION • DIRECT WHATSAPP LEADS
+                £10/MO OPTION • 0% COMMISSION • DIRECT WHATSAPP
               </span>
             </div>
           </div>

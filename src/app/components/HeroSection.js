@@ -19,15 +19,15 @@ import "./home-dark-hero.css";
 const HERO_BANNERS = [
   {
     src: "/images/hero-banner-couple-branded.jpg",
-    alt: "Coach James & Partner — World Fitness Zone",
+    alt: "Coach Jay James & Partner — World Fitness Zone",
   },
   {
     src: "/images/trainers/poster-bg-2.jpg",
-    alt: "Coach James & Client — World Fitness Zone",
+    alt: "Coach Jay James & Client — World Fitness Zone",
   },
   {
     src: "/images/trainers/poster-dumbbell.jpg",
-    alt: "Coach James Dumbbell Coaching — World Fitness Zone",
+    alt: "Coach Jay James Dumbbell Coaching — World Fitness Zone",
   },
 ];
 

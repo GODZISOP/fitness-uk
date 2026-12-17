@@ -73,6 +73,7 @@ const COACHING_TIERS = [
   {
     id: "tier1",
     badge: "TIER 1",
+    price: "£200",
     title: "Guided Meal & Online Support",
     subtitle: "Essential Accountability",
     features: [
@@ -85,6 +86,7 @@ const COACHING_TIERS = [
   {
     id: "tier2",
     badge: "TIER 2",
+    price: "£300 (+ extra for extra products)",
     title: "Hybrid In-Person + Nutrition",
     subtitle: "3x Weekly Owner Coaching",
     features: [
@@ -98,6 +100,7 @@ const COACHING_TIERS = [
   {
     id: "tier3",
     badge: "TIER 3 • COMPLETE VIP RESET",
+    price: "£500 (13-Week Full Program: £1,500)",
     title: "Complete 13-Week Transformation",
     subtitle: "Full Eating Habit Reset & Unlimited Coaching",
     features: [
@@ -113,8 +116,9 @@ const COACHING_TIERS = [
   {
     id: "tier4",
     badge: "TIER 4 • EXCLUSIVE EGYPT CAMP",
+    price: "£2,500 (Jan–May) • £3,500 (May–Dec)",
     title: "2-Week Egypt Transformation Camp",
-    subtitle: "All-Inclusive • Mentally Unbreakable & Physically Elite",
+    subtitle: "All-Inclusive • Flights, Accommodation, 1-to-1 Training, Meals & Water",
     features: [
       "Return flights included",
       "VIP accommodation in sunny Egypt",
@@ -541,6 +545,9 @@ export default function MealPlansPage() {
                   <h3 style={{ fontFamily: "var(--font-primary)", fontSize: "1.35rem", fontWeight: 800, margin: "0 0 0.25rem", color: "#ffffff" }}>
                     {tier.title}
                   </h3>
+                  <div style={{ fontSize: "1.15rem", fontWeight: 900, color: "#38bdf8", margin: "0 0 0.35rem" }}>
+                    {tier.price}
+                  </div>
                   <p style={{ margin: "0 0 1.25rem", fontSize: "0.88rem", color: "#93c5fd", fontWeight: 600 }}>
                     {tier.subtitle}
                   </p>
@@ -557,8 +564,8 @@ export default function MealPlansPage() {
                   <a
                     href={`https://wa.me/447776899913?text=${encodeURIComponent(
                       tier.isEgyptCamp
-                        ? "Hi Coach James, I'm ready to commit and apply for Tier 4 — the All-Inclusive 2-Week Egypt Transformation Camp!"
-                        : `Hi Coach James, I would like to enquire about ${tier.badge} (${tier.title}) for the 13-Week Transformation!`
+                        ? "Hi Coach Jay James, I'm ready to commit and apply for Tier 4 — the All-Inclusive 2-Week Egypt Transformation Camp (£2,500 Jan–May / £3,500 May–Dec)!"
+                        : `Hi Coach Jay James, I would like to enquire about ${tier.badge} (${tier.title} — ${tier.price})! Installments via Bank Transfer or PayPal.`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -576,8 +583,10 @@ export default function MealPlansPage() {
                     }}
                   >
                     {tier.isEgyptCamp
-                      ? "Apply for Tier 4 (Egypt Camp) →"
-                      : `Enquire About ${tier.badge.split("•")[0].trim()} →`}
+                      ? "Apply for Tier 4 — £2,500 / £3,500 →"
+                      : tier.id === "tier3"
+                      ? "Enquire Tier 3 (£500) • 13-Week (£1,500) →"
+                      : `Enquire ${tier.badge.split("•")[0].trim()} — ${tier.price.split(" ")[0]} →`}
                   </a>
                 </div>
               ))}

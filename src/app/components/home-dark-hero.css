@@ -813,6 +813,256 @@
   color: #ffffff !important;
 }
 
+.wfz-addons-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  max-width: 1240px;
+  margin: 2.5rem auto 0;
+}
+
+.wfz-addon-card {
+  background: rgba(11, 26, 51, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 16px;
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.wfz-addon-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.wfz-addon-tag {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #38bdf8;
+  background: rgba(29, 155, 240, 0.16);
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+}
+
+.wfz-addon-price {
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.wfz-addon-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0.2rem 0 0;
+}
+
+.wfz-addon-desc {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #cbd5e1;
+  margin: 0;
+}
+
+.wfz-pt-offer-card {
+  max-width: 1240px;
+  margin: 2.25rem auto 0;
+  background: linear-gradient(135deg, rgba(11, 26, 51, 0.96) 0%, rgba(14, 42, 82, 0.96) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  border-radius: 20px;
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+}
+
+.wfz-pt-offer-pill {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #030712;
+  background: #38bdf8;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+
+.wfz-pt-offer-title {
+  font-size: 1.65rem;
+  font-weight: 900;
+  color: #ffffff;
+  margin: 0 0 0.5rem;
+}
+
+.wfz-pt-offer-sub {
+  color: #cbd5e1;
+  font-size: 0.98rem;
+  margin: 0 0 1rem;
+}
+
+.wfz-pt-offer-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  color: #e2e8f0;
+  font-size: 0.92rem;
+}
+
+.wfz-pt-offer-list li::before {
+  content: "✓ ";
+  color: #38bdf8;
+  font-weight: 900;
+}
+
+.wfz-pt-offer-right {
+  background: rgba(3, 7, 18, 0.55);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 16px;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.wfz-pt-offer-free {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #4ade80;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.35rem;
+}
+
+.wfz-pt-offer-amount {
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.wfz-pt-offer-amount span {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #93c5fd;
+}
+
+.wfz-pt-offer-monthly {
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  margin: 0.25rem 0 1.1rem;
+}
+
+.wfz-pt-offer-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.wfz-pt-offer-wa-btn {
+  display: block;
+  padding: 0.78rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #38bdf8;
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: none;
+}
+
+.wfz-payment-strip {
+  max-width: 1240px;
+  margin: 1.5rem auto 0;
+  padding: 1rem 1.5rem;
+  background: rgba(11, 26, 51, 0.75);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  color: #cbd5e1;
+  font-size: 0.92rem;
+}
+
+.wfz-payment-strip strong {
+  color: #38bdf8;
+}
+
+.wfz-promo-videos-wrap {
+  max-width: 1240px;
+  margin: 3rem auto 0;
+}
+
+.wfz-promo-videos-head {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.wfz-promo-videos-head h3 {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #ffffff;
+  margin: 0 0 0.4rem;
+}
+
+.wfz-promo-videos-head p {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.wfz-promo-videos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.wfz-promo-video-card {
+  background: rgba(11, 26, 51, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.wfz-promo-video-el {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: block;
+  background: #030712;
+  object-fit: cover;
+}
+
+.wfz-promo-video-cap {
+  padding: 0.8rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+@media (max-width: 1024px) {
+  .wfz-addons-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wfz-pt-offer-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 639px) {
+  .wfz-addons-grid,
+  .wfz-promo-videos-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* 6. Contact Section */
 .wfz-home-dark-page .contact-section {
   background: linear-gradient(180deg, #050d1c 0%, #030712 100%) !important;

@@ -96,7 +96,7 @@ export default function AboutSection() {
             transition={{ duration: 0.5, delay: 0.35 }}
             style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}
           >
-            <a href="https://wa.me/447776899913?text=Hi%20Coach%20James%2C%20I%27d%20like%20to%20get%20started%20with%20World%20Fitness%20Zone!" target="_blank" rel="noopener noreferrer" className="about-btn">
+            <a href="https://wa.me/447776899913?text=Hi%20Coach%20Jay%20James%2C%20I%27d%20like%20to%20get%20started%20with%20World%20Fitness%20Zone!" target="_blank" rel="noopener noreferrer" className="about-btn">
               GET STARTED TODAY <span className="arrow">&rarr;</span>
             </a>
             <Link href="/transformations/20-year-journey" className="about-btn" style={{ background: "rgba(30, 167, 255, 0.1)", border: "1px solid rgba(56, 189, 248, 0.45)", color: "#e0f2fe" }}>

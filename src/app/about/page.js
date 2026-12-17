@@ -218,7 +218,7 @@ export default function AboutPage() {
   };
 
   const masterCoach = {
-    name: "Coach James",
+    name: "Coach Jay James",
     role: "Founder & Head Strength Coach",
     bio: "Founder of World Fitness Zone since 2007 with 20+ years of real-world physique mastery, fat loss, and explosive strength coaching built around science, discipline, and sustainable results.",
     image: coachImg1,
@@ -314,7 +314,7 @@ export default function AboutPage() {
             <div className="about-character-image-box">
               <Image
                 src="/images/about-coach-runner.png"
-                alt="Coach James — World Fitness Zone"
+                alt="Coach Jay James — World Fitness Zone"
                 width={765}
                 height={1024}
                 className="about-character-img"
@@ -737,7 +737,7 @@ export default function AboutPage() {
             
             <motion.div style={{ y: coachBtnY, opacity: coachBtnOpacity, position: 'relative', zIndex: 10, display: "flex", gap: "1rem", flexWrap: "wrap", marginTop: "2rem" }}>
               <Link href="/#contact" className="about-btn-yellow">
-                <span>Train with Coach James</span>
+                <span>Train with Coach Jay James</span>
                 <span className="about-btn-icon-circle">
                   <ArrowUpRight size={16} strokeWidth={3} />
                 </span>
