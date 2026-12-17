@@ -250,15 +250,15 @@ export default function ProgramsSection() {
           <div className="wfz-promo-videos-grid">
             <div className="wfz-promo-video-card">
               <video controls preload="metadata" playsInline className="wfz-promo-video-el">
-                <source src="/hero-video.mp4" type="video/mp4" />
+                <source src="/videos/wfz-official-promo.mp4" type="video/mp4" />
               </video>
               <div className="wfz-promo-video-cap">World Fitness Zone • Official Promo</div>
             </div>
             <div className="wfz-promo-video-card">
               <video controls preload="metadata" playsInline className="wfz-promo-video-el">
-                <source src="/videos/20_year_journey.mp4" type="video/mp4" />
+                <source src="/w0rldfitnessz0ne_20231214_1.mp4" type="video/mp4" />
               </video>
-              <div className="wfz-promo-video-cap">Coach Jay James • 20-Year Evolution</div>
+              <div className="wfz-promo-video-cap">Coach Jay James • World Fitness Zone Promo</div>
             </div>
           </div>
         </div>
